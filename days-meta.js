@@ -43,5 +43,19 @@ window.DAY_META = {
   50: {file: "days-49-51.js", topic: "Week 3 review and test",
     titles: ["Word check", "Nebensatz check", "Mixed test", "Conversation and reading", "Dictation", "Speak and self-check"]},
   51: {file: "days-49-51.js", topic: "Speaking and writing: opinions, conflicts and Ausbildung",
-    titles: ["20 useful phrases", "Family conversation", "Speaking questions", "Write to a friend", "Write a formal email: ask about an Ausbildung", "Check and record"]}
+    titles: ["20 useful phrases", "Family conversation", "Speaking questions", "Write to a friend", "Write a formal email: ask about an Ausbildung", "Check and record"]},
+  52: {file: "days-52-54.js", topic: "Comparatives and superlatives: shopping and prices",
+    titles: ["20 new words", "Komparativ and Superlativ", "Practice: comparatives and superlatives", "Dialogue: buying a jacket", "Read: online or in the shop?", "Say it aloud and write"]},
+  53: {file: "days-52-54.js", topic: "Two-way prepositions: wo? and wohin? in the flat",
+    titles: ["20 new words", "Wechselpräpositionen: Dativ or Akkusativ", "Practice: wo? and wohin?", "Dialogue: moving in", "Read: my new room", "Say it aloud and write"]},
+  54: {file: "days-52-54.js", topic: "Reflexive verbs: daily life and feelings",
+    titles: ["20 new words", "Reflexive verbs", "Practice: reflexive verbs", "Dialogue: a tiring week", "Read: my morning", "Say it aloud and write"]},
+  55: {file: "days-55-56.js", topic: "Numbers, prices and reading an invoice",
+    titles: ["20 new words", "Numbers, prices, netto and brutto", "Practice: numbers and invoices", "Dialogue: a question about an invoice", "Read: checking an invoice", "Say it aloud and write"]},
+  56: {file: "days-55-56.js", topic: "The flat: ads, rent and a viewing",
+    titles: ["20 new words", "Reading a flat ad and asking politely", "Practice: ads, rent and flats", "Dialogue: a flat viewing", "Read: a flat ad and an email", "Say it aloud and write"]},
+  57: {file: "days-57-58.js", topic: "Week 4 review and test",
+    titles: ["Word check", "Comparison and preposition check", "Mixed test", "Conversation and reading", "Dictation", "Speak and self-check"]},
+  58: {file: "days-57-58.js", topic: "Speaking and writing: shopping, the flat and invoices",
+    titles: ["20 useful phrases", "Family conversation", "Speaking questions", "Write to a friend", "Write a formal email: a wrong invoice", "Check and record"]}
 };
