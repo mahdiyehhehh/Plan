@@ -73,6 +73,12 @@
   .say{display:inline-block;border:0;background:var(--soft);color:var(--accent);border-radius:999px;padding:4px 14px;font:600 13px/1.4 var(--font);cursor:pointer;margin-left:8px;min-height:32px;transition:transform .15s ease,filter .15s ease}
   .say:hover{filter:brightness(.94)}
   .say:active{transform:scale(.95)}
+  .wtools{margin:14px 0 4px}
+  .wbtn{border:0;background:var(--soft);color:var(--accent);border-radius:999px;padding:8px 16px;font:600 14px/1.4 var(--font);cursor:pointer;margin:0 8px 8px 0;min-height:40px}
+  .wbtn:disabled{opacity:.55;cursor:default}
+  .wpanel{background:var(--bg);border-radius:16px;padding:14px 16px;margin-top:6px}
+  .wpanel input{width:100%;font:inherit;font-size:18px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);margin:10px 0}
+  .wok{color:var(--ok);font-weight:600}.wbad{color:var(--accent);font-weight:600}
   details{margin:10px 0}
   summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:32px}
   .q{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -112,6 +118,7 @@
   <div class="track"><div class="fill" id="fill"></div></div>
 </div></div>
 
+<script src="mastery-core.js"></script>
 <script>
 (function(){
   var d = parseInt(new URLSearchParams(location.search).get("d"), 10) || 0;
@@ -124,15 +131,18 @@
   function tm(m){ return Math.floor(m / 60) + ":" + ("0" + (m % 60)).slice(-2); }
   function fail(msg){ root.innerHTML = '<p>' + msg + '</p><p class="muted">Go back to your plan and open another day.</p>'; }
 
+  var WL = [];
   var R = {
     h: function(p){ return "<h3>" + p.h + "</h3>"; },
     p: function(p){ return '<p class="muted">' + p.h + "</p>"; },
     key: function(p){ return '<div class="key">' + p.h + "</div>"; },
     list: function(p){ return (p.title ? "<h3>" + p.title + "</h3>" : "") + "<ul>" + li(p.items) + "</ul>"; },
     words: function(p){
+      var wi = WL.push(p.rows) - 1;
       return '<table><tr><th>German</th><th>English</th></tr>' + p.rows.map(function(r){
         return '<tr><td class="de">' + art(r[0]) + " " + say(r[0]) + '</td><td class="en">' + r[1] + "</td></tr>";
-      }).join("") + "</table>";
+      }).join("") + "</table>"
+        + (window.MC ? '<div class="wtools" data-wi="' + wi + '"><button class="wbtn" data-wt="add">+ Add to my deck</button><button class="wbtn" data-wt="test">Type-it check</button><div class="wpanel" hidden></div></div>' : "");
     },
     table: function(p){
       var de = p.de || [];
@@ -214,6 +224,57 @@
     var id = e.target && e.target.getAttribute && e.target.getAttribute("data-done");
     if(!id) return;
     state[id] = e.target.checked; save(state); render();
+  });
+
+  /* ---- words: add to deck, and type them from the English meaning (active recall) ---- */
+  var WT = {};
+  function wordRows(i){ return (WL[i] || []).filter(function(r){ var p = MC.parse(r[0]); return MC.keyOf(p.w) && p.w.split(" ").length <= 2; }); }
+  function wEn(s){ return String(s).replace(/\s*\(.*?\)/g, "").trim(); }
+  function wShow(box){
+    var t = WT[box.getAttribute("data-wi")], pan = box.querySelector(".wpanel"); pan.hidden = false;
+    if(t.i >= t.q.length){
+      pan.innerHTML = "<b>" + t.ok + " of " + t.q.length + " typed right without help.</b><p class='muted'>Words you missed come back in Words, then Type it, in the main app. Do this check again tomorrow: a word only counts as recalled after 2 different days.</p>";
+      return;
+    }
+    var r = t.q[t.i], p = MC.parse(r[0]);
+    if(t.step === "ask"){
+      pan.innerHTML = '<div class="muted">' + (t.i + 1) + " / " + t.q.length + '</div><div><b>' + wEn(r[1]) + '</b></div>' + (t.hint ? '<div class="muted">Hint: ' + A(p.w.charAt(0)) + " + " + (p.w.length - 1) + " more letters</div>" : "")
+        + '<input autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="' + (p.g ? "article + word, e.g. der Tisch" : "type the German") + '">'
+        + '<button class="wbtn" data-wt="hint">Hint</button><button class="wbtn" data-wt="check">Check</button>';
+      var inp = pan.querySelector("input"); inp.focus();
+      inp.addEventListener("keydown", function(e){ if(e.key === "Enter") pan.querySelector('[data-wt="check"]').click(); });
+    }else{
+      var ok = t.res === "ok";
+      pan.innerHTML = '<div class="' + (ok && !t.hint ? "wok" : "wbad") + '">' + (ok ? (t.hint ? "Right, with the hint (counts as help)." : "Right!") : t.res === "article" ? "Right word, check the article." : t.res === "close" ? "Almost, check the spelling." : "Not this time.") + "</div>"
+        + '<div class="text-de">' + art(r[0]) + " " + say(r[0]) + "</div><button class=\"wbtn\" data-wt=\"next\">Next</button>";
+    }
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("[data-wt]"); if(!b || !window.MC) return;
+    var box = b.closest(".wtools"), i = box.getAttribute("data-wi"), a = b.getAttribute("data-wt");
+    if(a === "add"){
+      var n = MC.inboxAdd(wordRows(i), "day" + d); b.disabled = true;
+      b.textContent = n ? "Added " + n + ". Find them in Words, Flashcards." : "Already added";
+      return;
+    }
+    if(a === "test"){
+      MC.inboxAdd(wordRows(i), "day" + d);
+      var q = wordRows(i).slice(); for(var x = q.length - 1; x > 0; x--){ var y = Math.floor(Math.random() * (x + 1)), tmp = q[x]; q[x] = q[y]; q[y] = tmp; }
+      WT[i] = {q: q, i: 0, ok: 0, step: "ask", hint: false, again: {}};
+      return wShow(box);
+    }
+    var t = WT[i]; if(!t) return;
+    var r = t.q[t.i];
+    if(a === "hint"){ t.hint = true; var keep = box.querySelector("input").value; wShow(box); box.querySelector("input").value = keep; return; }
+    if(a === "check"){
+      var typed = box.querySelector("input").value, p = MC.parse(r[0]), res = MC.check(typed, {g: p.g, w: p.w});
+      if(res === "empty") return;
+      t.res = res; var k = MC.keyOf(p.w);
+      if(!t.again[k]) MC.record(k, res, t.hint);
+      if(res === "ok" && !t.hint) t.ok++; else if(!t.again[k]){ t.again[k] = 1; t.q.splice(Math.min(t.q.length, t.i + 4), 0, r); }
+      t.step = "fb"; wShow(box); speak(r[0]); return;
+    }
+    if(a === "next"){ t.i++; t.step = "ask"; t.hint = false; wShow(box); }
   });
 
   var voice = null;
