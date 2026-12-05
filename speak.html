@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Speaking lab</title>
+<style>
+  :root{--bg:#f5f5f7;--card:#ffffff;--text:#1d1d1f;--muted:#6e6e73;--line:rgba(0,0,0,.09);--accent:#c0152f;--soft:rgba(192,21,47,.07);--ok:#1f8a4c;
+    --shadow:0 1px 2px rgba(0,0,0,.04),0 14px 34px -18px rgba(0,0,0,.16);
+    --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,"Segoe UI",Roboto,"Helvetica Neue",Arial,system-ui,sans-serif}
+  @media (prefers-color-scheme:dark){:root{--bg:#0b0b0d;--card:#1c1c1e;--text:#f5f5f7;--muted:#a1a1a6;--line:rgba(255,255,255,.11);--accent:#ff6b7f;--soft:rgba(255,107,127,.13);--ok:#4cd387;--shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -18px rgba(0,0,0,.7)}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:680px;margin:0 auto;padding:6px 20px calc(60px + env(safe-area-inset-bottom))}
+  .back{display:inline-flex;align-items:center;color:var(--accent);font-weight:500;font-size:16px;text-decoration:none;padding:10px 0;min-height:44px}
+  h1{margin:14px 0 8px;font-size:clamp(30px,7.2vw,42px);line-height:1.1;font-weight:700;letter-spacing:-.025em}
+  .lead{color:var(--muted);font-size:18px;margin:0 0 18px}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;-webkit-overflow-scrolling:touch}
+  .tab{flex:none;border:0;border-radius:999px;background:var(--card);color:var(--text);font:600 15px/1.2 var(--font);padding:11px 18px;min-height:44px;cursor:pointer;box-shadow:var(--shadow)}
+  .tab.on{background:var(--accent);color:#fff}
+  .list button.item{display:block;width:100%;text-align:left;border:0;background:var(--card);color:var(--text);border-radius:16px;box-shadow:var(--shadow);padding:14px 16px;margin:10px 0;font:inherit;cursor:pointer;min-height:56px}
+  .item b{display:block}.item span{color:var(--muted);font-size:15px}
+  .item.lock{opacity:.6}
+  a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+  summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:32px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">&lsaquo; Back to my plan</a>
+<h1>Speaking lab</h1>
+<p class="lead">Frameworks to build answers, role-plays with follow-up questions, phrases for when you get stuck, and your mistake log. Everything opens after the grammar it needs.</p>
+<div id="prog"></div>
+<div class="tabs" id="tabs">
+  <button class="tab on" data-v="frames">Frameworks</button>
+  <button class="tab" data-v="scenes">Role-plays</button>
+  <button class="tab" data-v="repair">Stuck? Repair</button>
+  <button class="tab" data-v="errors">Mistake log</button>
+</div>
+<div id="view"></div>
+</div>
+<script src="speak-data.js"></script>
+<script src="speak-core.js"></script>
+<script>
+(function(){
+  var view = document.getElementById("view"), prog = document.getElementById("prog"), cur = "frames";
+  function E(s){ return SP.E(s); }
+  function day(){ return SP.curDay(); }
+  function done(map, id){ var r = map && map[id]; return r ? r.n || 0 : 0; }
+  function list(items, kind, sub){
+    var s = SP.look(), dd = day();
+    view.innerHTML = '<div class="list">' + items.map(function(x){
+      var n = done(kind === "frame" ? s.frames : s.scenes, x.id), lock = x.from > dd;
+      return '<button type="button" class="item' + (lock ? " lock" : "") + '" data-id="' + E(x.id) + '"><b>' + E(x.title) + '</b><span>'
+        + (lock ? "Opens on Day " + x.from + " (tap to open anyway)" : (n ? "Practised " + n + (n === 1 ? " time" : " times") : "Not practised yet")) + "</span></button>";
+    }).join("") + "</div>";
+    view.onclick = function(ev){
+      var b = ev.target.closest && ev.target.closest(".item"); if(!b) return;
+      var it = items.filter(function(x){ return x.id === b.getAttribute("data-id"); })[0]; if(!it) return;
+      view.innerHTML = '<p><button type="button" class="tab" id="bk">&lsaquo; All ' + sub + '</button></p><div id="box"></div>';
+      document.getElementById("bk").onclick = function(){ show(cur); };
+      var box = document.getElementById("box"); box.__open = 1;
+      SP.mount(box, kind === "frame" ? {t: "frame", id: it.id} : {t: "roleplay", id: it.id}, {day: Math.max(day(), it.from)});
+      window.scrollTo(0, 0);
+    };
+  }
+  function show(v){
+    cur = v; view.onclick = null;
+    [].forEach.call(document.querySelectorAll(".tab[data-v]"), function(t){ t.classList.toggle("on", t.getAttribute("data-v") === v); });
+    prog.innerHTML = SP.progressHtml(day());
+    var d = SP.data();
+    if(v === "frames") return list(d.frames, "frame", "frameworks");
+    if(v === "scenes") return list(d.scenes, "scene", "role-plays");
+    view.innerHTML = '<div id="box"></div>';
+    SP.mount(document.getElementById("box"), v === "repair" ? {t: "repair"} : {t: "errlog"}, {day: day()});
+  }
+  document.getElementById("tabs").addEventListener("click", function(ev){
+    var b = ev.target.closest && ev.target.closest(".tab[data-v]"); if(b) show(b.getAttribute("data-v"));
+  });
+  show("frames");
+})();
+</script>
+</body>
+</html>
