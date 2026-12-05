@@ -85,5 +85,11 @@ window.DAY_META = {
   71: {file: "days-70-72.js", topic: "Week 6 review and test",
     titles: ["Word check", "Dativ endings check", "Mixed test", "Conversation and reading", "Dictation", "Speak and self-check"]},
   72: {file: "days-70-72.js", topic: "Speaking and writing: plans, the flat and the job ad",
-    titles: ["20 useful phrases", "Family conversation", "Speaking questions", "Write to a family member", "Write a formal email: apply for the advertised position", "Check and record"]}
+    titles: ["20 useful phrases", "Family conversation", "Speaking questions", "Write to a family member", "Write a formal email: apply for the advertised position", "Check and record"]},
+  73: {file: "days-73-75.js", topic: "Relative clauses (Nominativ): describing people and things",
+    titles: ["20 new words: describing people and things", "The relative clause: der, die, das, die", "Practice: der, die, das or die?", "Dialogue: at the lost property office", "Read: Unser Team im Büro", "Say it aloud and write: three people I know"]},
+  74: {file: "days-73-75.js", topic: "Relative clauses (Akkusativ): documents and things I need",
+    titles: ["20 new words: forms, documents and offices", "The Akkusativ in a relative clause", "Practice: den, die, das", "Dialogue: which documents do you have?", "Read: Hinweis am Amt", "Say it aloud and write: my documents"]},
+  75: {file: "days-73-75.js", topic: "Relative clauses with Dativ and prepositions: the Anmeldung at the Bürgeramt",
+    titles: ["20 new words: the Anmeldung", "Relative clauses: Dativ and with a preposition", "Practice: Dativ and prepositions", "Dialogue: registering at the Bürgeramt", "Read: So melden Sie sich an", "Say it aloud and write: ask for an appointment"]}
 };
