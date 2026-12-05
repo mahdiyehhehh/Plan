@@ -9,7 +9,7 @@ Rule for every step: additive only. No existing lesson, key (`sevenDayPlan.v1`, 
 The work below is delivered in 3 steps. Each step is pushed to `main`, and the next one starts only when the learner says so.
 
 - **Step 1: Active vocabulary.** Plan items 1 (mastery engine) and the vocabulary part of 2. DONE, see below.
-- **Step 2: Speaking, conversation and writing system.** Plan items 2 (remaining part types), 3 (frameworks), 4 (role-play scenes), 5 (error log), plus repair phrases. Wired into the existing Days 38 to 58 where it fits.
+- **Step 2 (DONE, see below): Speaking, conversation and writing system.** Plan items 2 (remaining part types), 3 (frameworks), 4 (role-play scenes), 5 (error log), plus repair phrases. Wired into Days 37 to 58.
 - **Step 3: Days 59 to 240 and the exit assessment.** Plan items 6, 7 and 8: one week of lessons per commit, the exam phase with mocks, and the computed Day 240 verdict.
 
 ### Step 1 result (pushed)
@@ -20,6 +20,17 @@ The work below is delivered in 3 steps. Each step is pushed to `main`, and the n
 - Rules kept: multiple choice and "I knew it" never pass stage 3. A wrong typed answer takes a word out of stage 4. New words are tested only after they were taught.
 - Tested in a browser simulation (jsdom): existing saved data survives a day-page write, inbox becomes flashcards, stage rules, no console errors.
 - Known limits: Day 31 is its own page, its words are added from that page. Grammar in "Use it" sentences is not checked automatically (the page says so).
+
+### Step 2 result (pushed)
+
+- `speak-data.js` (new, data only): 12 speaking frameworks (introduce myself, when a word is missing, keep going, talk about my life, experience, daily life, story, opinion, disagree politely, explain, compare, pros and cons), 10 role-plays with follow-up questions and one topic change each (family, coworkers, phone, neighbour, boss, boss update, shop, landlord, party, unexpected questions), 8 groups of repair phrases (ask to repeat, ask a meaning, buy time, rephrase, explain a forgotten word, check, react, keep going), 8 mistake types with 4 drill sentences each.
+- `speak-core.js` (new, shared): draws the part types `recall` (typed sentence completion), `express` (situation to spoken German, self-rated), `frame`, `roleplay`, `repair`, `errlog`. Data goes only into `state.german.speak`; a backup copy is kept once in `sevenDayPlan.v1.backup-before-speak`.
+- `days-extras.js` (new): which parts appear on Days 37 to 58, per block. The lesson files are not edited.
+- `day.html`: loads the three scripts and shows the parts under "More practice" at the end of the matching block. No scripts, no extra parts.
+- `speak.html` (new): the Speaking lab (all frameworks, role-plays, repair phrases, mistake log, progress numbers). `ext-speak.js` adds a link card to it at the top of Daily Learning.
+- Rules kept: frameworks and role-plays open on the day their grammar is taught (tap "Open it anyway" to open earlier). Nothing here checks grammar: ratings are self-ratings and the pages say so.
+- Tested in a browser simulation (jsdom): Days 37, 38, 42, 45, 58 render with no console errors, typed check, framework, role-play and mistake log save only under `german.speak`, existing keys and `dayN.v1` ticks untouched, Speaking lab opens all four tabs.
+- Known limits: listening still uses one browser voice. Role-play answers are not marked by the app. Days 59 to 240 come in Step 3.
 
 ## 1. Audit
 
@@ -53,12 +64,12 @@ Each step is one commit (or a few), tested before the next.
 
 - [x] **Step 0.** Register Days 52 to 58 in `days-meta.js`.
 - [x] **Step 1. Mastery engine** (`mastery-core.js` + `ext-mastery.js`, loaded last). Stages computed from the existing Leitner box plus typed recall and own sentences, so nothing resets. Multiple choice never moves a word past "recognized". "Used independently" needs 2 own sentences on 2 days.
-- [ ] **Step 2. Active-recall parts for day pages.** Vocabulary part done in Step 1 (`words` blocks). Still to add in `day.html`: part types `recall` (sentence completion), `frame`, `roleplay`, `repair`, `errlog` added to the `R` renderer. Old part types untouched.
-- [ ] **Step 3. Speaking frameworks library** (`frameworks.js`, data only). Introduce myself, talk about my life, describe an experience, explain a situation, tell a story, give an opinion with reasons, give an example, compare, advantages and disadvantages, disagree politely, keep the conversation going, repair when a word is missing. Each: full natural example first, then the vocabulary and grammar, then three adaptation topics. Frameworks are introduced only after the grammar they need (see SYLLABUS weeks).
-- [ ] **Step 4. Role-play scenes** (`scenes.js`, data only): family, coworkers, boss, phone, appointments, doctor, neighbours, unexpected questions, topic changes. Each scene has follow-up questions and 2 to 3 realistic reactions.
-- [ ] **Step 5. Error log.** A small panel on the day page and in the Log tab: tick the error type after correcting a text (word order, case, article, adjective ending, verb position, register). Types with 3 or more hits come back as a 5-minute drill in block 6 of the next review day.
+- [x] **Step 2. Active-recall parts for day pages.** Vocabulary part done in Step 1 (`words` blocks). Part types `recall`, `express`, `frame`, `roleplay`, `repair`, `errlog` added through `speak-core.js` and `days-extras.js`; old part types untouched.
+- [x] **Step 3. Speaking frameworks library** (built as part of `speak-data.js`). Introduce myself, talk about my life, describe an experience, explain a situation, tell a story, give an opinion with reasons, compare, advantages and disadvantages, disagree politely, keep the conversation going, repair when a word is missing. Each: full natural example first, then the parts, words and grammar, then adaptation topics. Frameworks open after the grammar they need.
+- [x] **Step 4. Role-play scenes** (built as part of `speak-data.js`): family, coworkers, boss, phone, neighbours, shop, landlord, unexpected questions, topic changes. Each scene has follow-up questions and model replies. Still to add later: doctor and appointments.
+- [x] **Step 5. Error log.** Built in the day pages (end of block 6 on most days) and in the Speaking lab: tick the error type after correcting a text; types with 3 or more hits in 14 days are highlighted and get a 4-question drill.
 - [ ] **Step 6. Days 59 to 240 content**, one week (7 days) per commit, in SYLLABUS order. Every day: vocabulary taught before it is tested, one retrieval round on words from earlier weeks, speaking from the matching framework, new `days-meta.js` lines. Weeks 1 to 4 of the new material use the existing day-page format so nothing looks different.
-- [ ] **Step 7. Exam phase** (weeks 23 to 30): full Lesen, Hören, Schreiben, Sprechen mocks with official timing (Lesen 65 min, Hören about 40 min, Schreiben 75 min, Sprechen about 15 min), a scoring sheet per module, error analysis that feeds Step 5.
+- [ ] **Step 7. Exam phase** (weeks 23 to 30): full Lesen, Hören, Schreiben, Sprechen mocks with official timing (Lesen 65 min, Hören about 40 min, Schreiben 75 min, Sprechen about 15 min), a scoring sheet per module, error analysis that feeds the mistake log.
 - [ ] **Step 8. Day 240 exit assessment** (page `exit240.html`). See section 3.
 
 (The numbered items above are the work items. The three pushes at the top group them: push 1 = items 1, push 2 = items 2 to 5, push 3 = items 6 to 8.)
