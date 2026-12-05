@@ -57,5 +57,19 @@ window.DAY_META = {
   57: {file: "days-57-58.js", topic: "Week 4 review and test",
     titles: ["Word check", "Comparison and preposition check", "Mixed test", "Conversation and reading", "Dictation", "Speak and self-check"]},
   58: {file: "days-57-58.js", topic: "Speaking and writing: shopping, the flat and invoices",
-    titles: ["20 useful phrases", "Family conversation", "Speaking questions", "Write to a friend", "Write a formal email: a wrong invoice", "Check and record"]}
+    titles: ["20 useful phrases", "Family conversation", "Speaking questions", "Write to a friend", "Write a formal email: a wrong invoice", "Check and record"]},
+  59: {file: "days-59-60.js", topic: "Adjective endings after der, die, das: clothes",
+    titles: ["20 new words: clothes", "The rule: adjective endings after der, die, das", "Practice: adjective endings", "Dialogue: in the clothes shop", "Read: Mein Kleiderschrank", "Say it aloud and write"]},
+  60: {file: "days-59-60.js", topic: "Adjective endings after ein, eine, kein: colours and shopping",
+    titles: ["20 new words: colours and shopping", "The rule: adjective endings after ein, eine, kein", "Practice: der-words and ein-words", "Dialogue: quality and price", "Read: Online oder im Geschäft?", "Say it aloud and write"]},
+  61: {file: "days-61-62.js", topic: "Health: body, illness and adjectives without an article",
+    titles: ["20 new words: body and illness", "The third rule: adjectives without an article", "Practice: adjectives without an article", "Dialogue: Du siehst müde aus", "Read: Tipps bei einer Erkältung", "Say it aloud and write: a sick message"]},
+  62: {file: "days-61-62.js", topic: "At the doctor: appointment, symptoms and advice",
+    titles: ["20 new words: at the doctor", "What the doctor asks, what you say, and the formal command", "Practice: order the conversation, give commands", "Dialogue: an appointment by phone", "Read: Gebrauchsinformation", "Say it aloud and write: cancel an appointment"]},
+  63: {file: "days-63-65.js", topic: "The CV: school, internship and skills",
+    titles: ["20 new words: CV and application", "The parts of a CV and the adjectives in it", "Practice: CV sentences", "Dialogue: talking about your CV", "Read: a CV", "Say it aloud and write: your CV"]},
+  64: {file: "days-63-65.js", topic: "Week 5 review and test",
+    titles: ["Word check", "Adjective endings check", "Mixed test", "Conversation and reading", "Dictation", "Speak and self-check"]},
+  65: {file: "days-63-65.js", topic: "Speaking and writing: health, shopping and the CV",
+    titles: ["20 useful phrases", "Family conversation", "Speaking questions", "Write to a family member", "Write a formal email: apply for an internship", "Check and record"]}
 };
