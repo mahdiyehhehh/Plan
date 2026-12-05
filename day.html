@@ -119,6 +119,9 @@
 </div></div>
 
 <script src="mastery-core.js"></script>
+<script src="speak-data.js"></script>
+<script src="speak-core.js"></script>
+<script src="days-extras.js"></script>
 <script>
 (function(){
   var d = parseInt(new URLSearchParams(location.search).get("d"), 10) || 0;
@@ -192,11 +195,20 @@
       if(b.checked) n++;
       var sec = b.closest(".block"); if(sec) sec.classList.toggle("done", b.checked);
     });
-    setText("pct", n + " of 6 blocks \u00b7 " + (n * 0.5) + " of 3 hours");
+    setText("pct", n + " of 6 blocks · " + (n * 0.5) + " of 3 hours");
     document.getElementById("fill").style.width = (n / 6 * 100) + "%";
     setText("pct2", n + " of 6 blocks");
     setText("hrs2", (n * 0.5) + " of 3 hours");
     var f2 = document.getElementById("fill2"); if(f2) f2.style.width = (n / 6 * 100) + "%";
+  }
+
+  /* Speaking lab parts for this day (speak-core.js + days-extras.js). Missing scripts = no extra parts, lesson unchanged. */
+  function extraParts(block){
+    try{
+      var x = window.DAY_EXTRAS && window.DAY_EXTRAS[d] && window.DAY_EXTRAS[d][block];
+      if(!x || !window.SP) return "";
+      return '<h3>More practice</h3>' + x.map(function(p){ return SP.part(p); }).join("");
+    }catch(e){ return ""; }
   }
 
   function build(D){
@@ -208,14 +220,16 @@
       + '<div class="today"><h2>What to do today</h2><ol>' + D.blocks.map(function(b){ return "<li>" + b.title + ' <span class="muted">(30 min)</span></li>'; }).join("")
       + '</ol><p class="muted">Do the blocks in this order. Tap Hear it to hear German. Tap Show answers only after you try. Tick each block when you finish it.</p></div>';
     D.blocks.forEach(function(b, i){
-      html += '<section class="block" data-block="' + (i + 1) + '"><div class="time">Block ' + (i + 1) + " \u00b7 " + tm(i * 30) + " to " + tm(i * 30 + 30) + "</div><h2>" + b.title + "</h2>"
+      html += '<section class="block" data-block="' + (i + 1) + '"><div class="time">Block ' + (i + 1) + " · " + tm(i * 30) + " to " + tm(i * 30 + 30) + "</div><h2>" + b.title + "</h2>"
         + (b.goal ? '<div class="goal">' + b.goal + "</div>" : "")
         + b.parts.map(function(p){ return R[p.t](p); }).join("")
+        + extraParts(i + 1)
         + '<label class="done-row"><input type="checkbox" data-done="' + (i + 1) + '"> Block ' + (i + 1) + " done</label></section>";
     });
     var nx = (window.DAY_META || {})[d + 1];
     html += '<p class="muted next">Day ' + d + " finished. " + (nx ? 'Tomorrow: <a href="' + (nx.url || ("day.html?d=" + (d + 1))) + '">Day ' + (d + 1) + "</a>." : "Tomorrow: Day " + (d + 1) + ".") + "</p>";
     root.innerHTML = html;
+    try{ if(window.SP) SP.mountAll(root, {day: d}); }catch(err){ console.warn("speaking parts", err); }
     document.getElementById("bar").style.display = "block";
     render();
   }
