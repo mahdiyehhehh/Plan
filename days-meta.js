@@ -91,5 +91,13 @@ window.DAY_META = {
   74: {file: "days-73-75.js", topic: "Relative clauses (Akkusativ): documents and things I need",
     titles: ["20 new words: forms, documents and offices", "The Akkusativ in a relative clause", "Practice: den, die, das", "Dialogue: which documents do you have?", "Read: Hinweis am Amt", "Say it aloud and write: my documents"]},
   75: {file: "days-73-75.js", topic: "Relative clauses with Dativ and prepositions: the Anmeldung at the Bürgeramt",
-    titles: ["20 new words: the Anmeldung", "Relative clauses: Dativ and with a preposition", "Practice: Dativ and prepositions", "Dialogue: registering at the Bürgeramt", "Read: So melden Sie sich an", "Say it aloud and write: ask for an appointment"]}
+    titles: ["20 new words: the Anmeldung", "Relative clauses: Dativ and with a preposition", "Practice: Dativ and prepositions", "Dialogue: registering at the Bürgeramt", "Read: So melden Sie sich an", "Say it aloud and write: ask for an appointment"]},
+  76: {file: "days-76-79.js", topic: "Relative clauses with was and wo: health insurance",
+    titles: ["20 new words: health insurance", "The relative clause with was and wo", "Practice: was, das, wo or another pronoun?", "Dialogue: at the health insurance", "Read: Die Gesundheitskarte", "Say it aloud and write: a question to the Krankenkasse"]},
+  77: {file: "days-76-79.js", topic: "The application letter: the Anschreiben",
+    titles: ["20 new words: the application", "The parts of the application letter", "Practice: build the letter", "Dialogue: checking the letter", "Read: a model application letter", "Say it aloud and write: my application letter"]},
+  78: {file: "days-76-79.js", topic: "Week 7 review and test",
+    titles: ["Word check", "Relative clause check", "Mixed test", "Conversation and reading", "Dictation", "Speak and self-check"]},
+  79: {file: "days-76-79.js", topic: "Speaking and writing: the Amt, the insurance and the application",
+    titles: ["20 useful phrases", "Family conversation", "Speaking questions", "Write to a family member", "Write a formal email: a question to the Krankenkasse", "Check and record"]}
 };
