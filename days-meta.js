@@ -71,5 +71,19 @@ window.DAY_META = {
   64: {file: "days-63-65.js", topic: "Week 5 review and test",
     titles: ["Word check", "Adjective endings check", "Mixed test", "Conversation and reading", "Dictation", "Speak and self-check"]},
   65: {file: "days-63-65.js", topic: "Speaking and writing: health, shopping and the CV",
-    titles: ["20 useful phrases", "Family conversation", "Speaking questions", "Write to a family member", "Write a formal email: apply for an internship", "Check and record"]}
+    titles: ["20 useful phrases", "Family conversation", "Speaking questions", "Write to a family member", "Write a formal email: apply for an internship", "Check and record"]},
+  66: {file: "days-66-67.js", topic: "Adjective endings in the Dativ: house and neighbours",
+    titles: ["20 new words: house and neighbours", "The rule: adjective endings in the Dativ", "Practice: Dativ with an article", "Dialogue: meeting the neighbour", "Read: Unsere Hausgemeinschaft", "Say it aloud and write: a note to the neighbours"]},
+  67: {file: "days-66-67.js", topic: "The Dativ without an article: problems in the flat and the landlord",
+    titles: ["20 new words: problems in the flat", "The rule: the Dativ without an article", "Practice: with and without an article", "Dialogue: the heating is broken", "Read: Mängel in der Wohnung", "Say it aloud and write: an email to the landlord"]},
+  68: {file: "days-68-69.js", topic: "Futur I: plans, promises and predictions",
+    titles: ["20 new words: plans and the future", "The rule: Futur I with werden", "Practice: werden + Infinitiv", "Dialogue: what are your plans?", "Read: Pläne für das nächste Jahr", "Say it aloud and write: my plans"]},
+  69: {file: "days-68-69.js", topic: "Polite requests and complaints: noise, rules and neighbours",
+    titles: ["20 new words: living together", "The pattern: a polite request or complaint", "Practice: polite requests", "Dialogue: the music is too loud", "Read: Hausordnung", "Say it aloud and write: a note about the noise"]},
+  70: {file: "days-70-72.js", topic: "Understanding a job advertisement",
+    titles: ["20 new words: the job ad", "The parts of an ad and the adjectives in it", "Practice: ad language", "Dialogue: what does the ad mean?", "Read: Stellenanzeige Steuerbüro Hartmann", "Say it aloud and write: a question about the ad"]},
+  71: {file: "days-70-72.js", topic: "Week 6 review and test",
+    titles: ["Word check", "Dativ endings check", "Mixed test", "Conversation and reading", "Dictation", "Speak and self-check"]},
+  72: {file: "days-70-72.js", topic: "Speaking and writing: plans, the flat and the job ad",
+    titles: ["20 useful phrases", "Family conversation", "Speaking questions", "Write to a family member", "Write a formal email: apply for the advertised position", "Check and record"]}
 };
