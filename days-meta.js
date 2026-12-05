@@ -113,5 +113,19 @@ window.DAY_META = {
   85: {file: "days-83-86.js", topic: "Week 8 review and test",
     titles: ["Word check", "Infinitive and purpose check", "Mixed test", "Conversation and reading", "Dictation", "Speak and self-check"]},
   86: {file: "days-83-86.js", topic: "Speaking and writing: the interview, the school and the office",
-    titles: ["20 useful phrases", "Family conversation", "Speaking questions", "Write to a family member", "Write a formal email: thank you after the interview", "Check and record"]}
+    titles: ["20 useful phrases", "Family conversation", "Speaking questions", "Write to a family member", "Write a formal email: thank you after the interview", "Check and record"]},
+  87: {file: "days-87-93.js", topic: "Belege und Ablage: the passive in the Präteritum",
+    titles: ["20 new words: receipts and filing", "The rule: the passive in the Präteritum", "Practice: wird or wurde?", "Dialogue: the first day with the Belege", "Read: So funktioniert die Ablage im Steuerbüro", "Say it aloud and write: what is done at the office"]},
+  88: {file: "days-87-93.js", topic: "Rechnungsprüfung: checking an invoice in the Präteritum passive",
+    titles: ["20 new words: checking an invoice", "More practice: the Präteritum passive with von", "Practice: find and correct the discrepancy", "Dialogue: explaining the discrepancy to Frau Hartmann", "Read: Eine Abweichung wird gefunden", "Say it aloud and write: a report of what happened"]},
+  89: {file: "days-87-93.js", topic: "Feste und Traditionen: Omas 70. Geburtstag",
+    titles: ["20 new words: festivals and traditions", "The rule: the passive, now in a warmer context", "Practice: planning the festival", "Dialogue: planning the surprise with Helga", "Read: Ein runder Geburtstag", "Say it aloud and write: a festival in my family"]},
+  90: {file: "days-87-93.js", topic: "Essen: backen und kochen für das Fest",
+    titles: ["20 new words: food and cooking", "Practice: the passive in the kitchen", "Practice: cooking together", "Dialogue: Sandra and Aylin bake the cake", "Read: Omas Apfelkuchen", "Say it aloud and write: a recipe from my family"]},
+  91: {file: "days-87-93.js", topic: "Von einem Fest erzählen: Perfekt und Passiv zusammen",
+    titles: ["20 new words: telling a story in order", "The rule: combining Perfekt and the passive in a story", "Practice: put the story in order", "Dialogue: telling Helga how the party went", "Read: Omas unvergesslicher Geburtstag", "Say it aloud and write: tell the story of a celebration"]},
+  92: {file: "days-87-93.js", topic: "Week 9 review and test",
+    titles: ["Word check", "Passiv check: wird, wurde or muss ... werden?", "Mixed test", "Conversation and reading", "Dictation", "Speak and self-check"]},
+  93: {file: "days-87-93.js", topic: "Speaking and writing: the office, the festival and the food",
+    titles: ["20 useful phrases", "Family conversation", "Speaking questions", "Write to a family member", "Write a formal email: reporting the invoice discrepancy", "Check and record"]}
 };

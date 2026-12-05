@@ -32,6 +32,15 @@ The work below is delivered in 3 steps. Each step is pushed to `main`, and the n
 - Tested in a browser simulation (jsdom): Days 37, 38, 42, 45, 58 render with no console errors, typed check, framework, role-play and mistake log save only under `german.speak`, existing keys and `dayN.v1` ticks untouched, Speaking lab opens all four tabs.
 - Known limits: listening still uses one browser voice. Role-play answers are not marked by the app. Days 59 to 240 come in Step 3.
 
+### Step 3 progress (updated 2026-12-05)
+
+- Written and registered in `days-meta.js`: Days 31 to 93 (weeks 1 to 9, 63 days). Each day has six blocks; Day 87 to 93 added in `days-87-93.js` (passive in the Präteritum, Belege and Ablage, Rechnungsprüfung, Feste und Traditionen, Essen, telling a story with Perfekt and Passiv, week 9 review and test, speaking and writing). The role-plays `invoice` and `fest` are added to `SPEAK_DATA.scenes` from the top of `days-87-93.js`.
+- Remaining, in this order:
+  - **Step 3a, 13 pushes: weeks 10 to 22, Days 94 to 184.** Week 10 (Days 94 to 100) is next. Includes the B1 checkpoint on Day 120, then B2 connectors, nominalization, participles, indirect speech and pro/contra.
+  - **Step 3b, 8 pushes: weeks 23 to 30, Days 185 to 240.** Exam phase: mocks and error analysis in Goethe, ÖSD and TELC formats.
+  - **Step 3c, 1 push: the Day 240 exit page.** "B2-ready" is computed from mock scores and the speaking checklist, not from finishing the lessons.
+- Rule kept: a new day is added to `days-meta.js` in the same push as its lesson file, so no day is written but unopenable.
+
 ## 1. Audit
 
 ### What already works (keep as is)
