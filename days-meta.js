@@ -99,5 +99,19 @@ window.DAY_META = {
   78: {file: "days-76-79.js", topic: "Week 7 review and test",
     titles: ["Word check", "Relative clause check", "Mixed test", "Conversation and reading", "Dictation", "Speak and self-check"]},
   79: {file: "days-76-79.js", topic: "Speaking and writing: the Amt, the insurance and the application",
-    titles: ["20 useful phrases", "Family conversation", "Speaking questions", "Write to a family member", "Write a formal email: a question to the Krankenkasse", "Check and record"]}
+    titles: ["20 useful phrases", "Family conversation", "Speaking questions", "Write to a family member", "Write a formal email: a question to the Krankenkasse", "Check and record"]},
+  80: {file: "days-80-82.js", topic: "The job interview: what they ask and how you answer",
+    titles: ["20 new words: the job interview", "How an interview works: the order and the eight questions", "Practice: complete the answers", "Dialogue: the first part of the interview", "Read: Tipps für das Vorstellungsgespräch", "Say it aloud and write: tell us something about yourself"]},
+  81: {file: "days-80-82.js", topic: "Answering with reasons and examples: strengths, weaknesses and goals",
+    titles: ["20 new words: character and work", "The answer pattern and deshalb, trotzdem", "Practice: weil, deshalb, obwohl or trotzdem?", "Dialogue: strengths, weaknesses and goals", "Read: Mein erstes Vorstellungsgespräch", "Say it aloud and write: my strength, my weakness, my goal"]},
+  82: {file: "days-80-82.js", topic: "The passive (Präsens): what is done in the office",
+    titles: ["20 new words: office work", "The rule: the passive with werden + Partizip II", "Practice: werden + Partizip II", "Dialogue: a look at the office", "Read: So arbeitet das Steuerbüro", "Say it aloud and write: what is done at work"]},
+  83: {file: "days-83-86.js", topic: "Infinitiv mit zu: school and children",
+    titles: ["20 new words: school and children", "The rule: zu + Infinitiv", "Practice: with zu or without?", "Dialogue: homework with Lukas", "Read: Lukas und seine Schule", "Say it aloud and write: what I try, plan and hope"]},
+  84: {file: "days-83-86.js", topic: "um ... zu and damit: the purpose of an action; the Elternabend",
+    titles: ["20 new words: the Elternabend and school life", "The rule: um ... zu and damit", "Practice: um ... zu or damit?", "Dialogue: Sandra asks for a favour", "Read: Einladung zum Elternabend", "Say it aloud and write: an email to the class teacher"]},
+  85: {file: "days-83-86.js", topic: "Week 8 review and test",
+    titles: ["Word check", "Infinitive and purpose check", "Mixed test", "Conversation and reading", "Dictation", "Speak and self-check"]},
+  86: {file: "days-83-86.js", topic: "Speaking and writing: the interview, the school and the office",
+    titles: ["20 useful phrases", "Family conversation", "Speaking questions", "Write to a family member", "Write a formal email: thank you after the interview", "Check and record"]}
 };
