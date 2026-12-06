@@ -2,7 +2,7 @@
 
 Goal: genuine, independent B2 German communication by Day 240, shown by evidence in all four skills (Day 260 at the latest), and an application for an Ausbildung in accounting (a planned direction, not a final decision). Standard German for family, daily life, university and work. No slang.
 
-The exam is not chosen. ÖSD is the likely choice; telc, Goethe or another accepted exam are possible. Nothing in this plan depends on one exam until the learner decides. Exam-format practice is a conditional block (Days 220 to 224).
+The exam is not chosen. ÖSD is the likely choice; telc, Goethe or another accepted exam are possible. The learner chooses by Day 155 (Gate 3), from the providers' official documents. Nothing in this plan depends on one exam until the learner decides. Exam-format practice is a conditional block (Days 220 to 224) that uses the chosen exam. If no choice has been made by then, Day 220 is the latest possible day.
 
 The day-by-day plan with outcomes is in `CURRICULUM_REDESIGN.md`. The way of learning is in `LEARNING_METHODOLOGY.md`. This file is the week table and the rules of order.
 
@@ -40,7 +40,7 @@ Three tracks run in parallel every week, plus four strands:
 | 15 | 129-135 | Passiv mit Modalverben, Passiv Perfekt, Zustandspassiv | Gesundheit, Sport | Rechnungsstellung, Mahnwesen, Zahlungsarten | |
 | 16 | 136-142 | Nominalisierung, Nominalstil | Bildung, Studium | Bilanz und GuV: Grundbegriffe | Unseen check Day 141 |
 | 17 | 143-149 | Partizipialattribute, erweiterte Adjektive | Umwelt, Klima | Steuererklärung, Finanzamt, Fristen (Sprache) | |
-| 18 | 150-156 | Konjunktiv II Vergangenheit, irreale Bedingungen | Zukunftspläne | Vorstellungsgespräch B2: Stärken, Motivation | **Gate 3** (Days 155-156) |
+| 18 | 150-156 | Konjunktiv II Vergangenheit, irreale Bedingungen | Zukunftspläne | Vorstellungsgespräch B2: Stärken, Motivation | **Gate 3** (Days 155-156); **Prüfung wählen bis Day 155 (Lernende entscheiden, Genehmigung nötig)** |
 | 19 | 157-163 | indem, sodass, es sei denn, zweiteilige Konnektoren | Gesellschaft, Integration | Teamarbeit, Besprechung, Protokoll | |
 | 20 | 164-170 | Konjunktiv I, indirekte Rede | Nachrichten verstehen | Berichte und Zusammenfassungen schreiben | Unseen check Day 169 |
 | 21 | 171-177 | Genitiv, Funktionsverbgefüge, Wortbildung | Arbeitswelt, Home-Office | Arbeitsvertrag, Kündigung, Rechte | |
@@ -50,7 +50,7 @@ Three tracks run in parallel every week, plus four strands:
 | 25 | 199-205 | Schreiben auf B2: formelle Texte, Meinung, Zusammenfassung | Meinung zu aktuellen Themen | Formelle E-Mails im Beruf | Schreiben-Evidenz Day 204 |
 | 26 | 206-212 | Sprechen auf B2: Vortrag, Gespräch, Diskussion, Verhandeln | Alltag, freies Gespräch | Ein Fachthema präsentieren | Sprechen-Evidenz Day 211 |
 | 27 | 213-219 | Diagnose aller vier Fertigkeiten, Fehleranalyse | Schwachstellen trainieren | Schwachstellen trainieren | Diagnose Days 213-215 |
-| 28 | 220-226 | Prüfungswahl (Lernende entscheiden), Format-Training für die gewählte Prüfung | Freie Kommunikation | Auswertung | **Prüfung wählen (Genehmigung nötig)** |
+| 28 | 220-226 | Format-Training für die gewählte Prüfung (die Wahl ist bis Day 155 getroffen; sonst ist Day 220 der letzte Termin) | Freie Kommunikation | Auswertung | **Prüfungswahl bestätigen** |
 | 29 | 227-233 | Gezieltes Training, Evidenz-Satz 2 | Wiederholung | Wiederholung | Evidenz-Satz 2 Days 230-232 |
 | 30 | 234-240 | Evidenz-Satz 3, Auswertung, Day 240 = Entscheidungstag | Ruhe und Routine | Bewerbungsunterlagen fertig | **Entscheidung Day 240** |
 
