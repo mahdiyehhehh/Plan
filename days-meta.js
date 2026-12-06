@@ -141,5 +141,19 @@ window.DAY_META = {
   99: {file: "days-94-100.js", topic: "Week 10 review and test",
     titles: ["Word check", "Konjunktiv II check: forms and use", "Mixed test", "Conversation and reading", "Dictation", "Speak and self-check"]},
   100: {file: "days-94-100.js", topic: "Day 100: speaking and writing: requests, wishes, advice and complaints",
-    titles: ["20 useful phrases", "Family conversation: wishes and advice", "Speaking questions", "Write to a family member", "Write a formal email: a complaint about an invoice", "Check and record"]}
+    titles: ["20 useful phrases", "Family conversation: wishes and advice", "Speaking questions", "Write to a family member", "Write a formal email: a complaint about an invoice", "Check and record"]},
+  101: {file: "days-101-107.js", topic: "während and bevor: what happens at the same time, and what comes first",
+    titles: ["20 new words: the Betrieb", "The rule: während and bevor", "Practice: während or bevor?", "Dialogue: in the lunch break", "Read: Ein Arbeitstag im Betrieb", "Say it aloud and write: my day"]},
+  102: {file: "days-101-107.js", topic: "seit, seitdem and bis: how long, since when and until when",
+    titles: ["20 new words: the Berufsschule", "The rule: seit, seitdem and bis", "Practice: seit, vor or bis?", "Dialogue: Emre from the Berufsschule", "Read: Der Blockunterricht von Emre", "Say it aloud and write: since when?"]},
+  103: {file: "days-101-107.js", topic: "The Plusquamperfekt: what had already happened",
+    titles: ["20 new words: life stories", "The rule: the Plusquamperfekt", "Practice: hatte or war?", "Dialogue: Aylin asks Oma", "Read: Omas Lebensgeschichte", "Say it aloud and write: a life story"]},
+  104: {file: "days-101-107.js", topic: "nachdem: after something had happened",
+    titles: ["20 new words: telling a story in order", "The rule: nachdem and the tenses", "Practice: nachdem and the order", "Dialogue: Deniz tells about Opa", "Read: Opas Weg", "Say it aloud and write: a story in order"]},
+  105: {file: "days-101-107.js", topic: "falls: in case something happens; the Ausbildungsvertrag",
+    titles: ["20 new words: the Ausbildungsvertrag", "The rule: falls", "Practice: falls and wenn", "Dialogue: before signing the Vertrag", "Read: Das Wichtigste im Ausbildungsvertrag", "Say it aloud and write: what if ...?"]},
+  106: {file: "days-101-107.js", topic: "Week 11 review and test",
+    titles: ["Word check", "Connectors and tenses check", "Mixed test", "Conversation and reading", "Dictation", "Speak and self-check"]},
+  107: {file: "days-101-107.js", topic: "Day 107: speaking and writing: life stories, the Betrieb and the contract",
+    titles: ["20 useful phrases", "Family conversation: a life story", "Speaking questions", "Write to a family member", "Write a formal email: a question about the Ausbildungsvertrag", "Check and record"]}
 };
