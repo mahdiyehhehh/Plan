@@ -2,25 +2,28 @@
 
 Reusable reference for every curriculum change in this project. It records what the learner has said about themselves and what their German has shown. It is not a test result. Update it only when the learner says something has changed.
 
-Last revised: 2026-12-06 (Prompt 1 of 6).
+Last revised: 2026-12-06 (Prompt 1 of 6, second pass after the learner's corrections).
 
 ## 1. Constants (keep identical in every document)
 
 - **Mother tongue:** Persian.
 - **English:** C1, learned as an additional language (not a first language).
 - **German stage now:** developing A2. Skills are not equal across listening, speaking, reading and writing. One placement test does not lower the working level to A1. Never describe the learner as an A1 beginner.
-- **Position in the plan:** about Day 37 of 240.
+- **Position in the plan:** Day 37 of 240 (Day 37, block 2 on 2026-12-06).
 - **Target:** genuine, independent B2 communication. Day 240 is the intended deadline. Day 260 is the absolute latest.
-- **B2 exam:** not decided. Probably ÖSD; telc, Goethe or another exam accepted for visa-related requirements are still possible. Keep exam preparation adaptable.
+- **B2 exam:** probably ÖSD, not final. telc, Goethe or another exam accepted for visa-related requirements are still possible. Keep exam preparation adaptable; do not hard-code one exam.
 - **Daily time:** six 30-minute blocks (3 hours). Do not redesign the schedule without the learner's request.
-- **Situation:** university student, but German is the higher priority. Future Ausbildung and everyday working life are goals.
+- **Situation:** university student, but German is the higher priority.
+- **Career direction:** Ausbildung in accounting: Buchhaltung, taxes (Steuern), office work. Accounting is the learner's highest priority at first. The existing accounting and work track in the project stays. This is a planned direction, not a formal final decision.
 
 ## 2. Goal
 
 A B2 certificate alone is not the goal. The learner wants to be able to:
 
 - speak naturally and spontaneously, and think directly in German instead of translating every sentence;
+- sound like a capable adult speaker, not like a small child (natural phrasing, not only understandable sentences);
 - understand everyday German conversations and answer without preparing each sentence;
+- understand an interviewer or company owner in a professional setting and answer them well;
 - explain experiences, tell stories, describe situations and give opinions;
 - discuss more complex subjects: compare ideas, justify an opinion, disagree appropriately;
 - communicate with family, friends, colleagues, strangers and people in professional situations;
@@ -30,7 +33,7 @@ A B2 certificate alone is not the goal. The learner wants to be able to:
 
 - The website must assess actual ability and decide when the learner is ready for the exam. Reaching Day 240 does not declare readiness.
 - The assessment covers all four skills and shows the evidence behind its recommendation.
-- Exam format is adaptable until the exam is chosen.
+- Exam format stays adaptable until the exam is confirmed (ÖSD is the likely choice).
 
 ## 4. Observed strengths (do not underestimate)
 
@@ -65,7 +68,7 @@ These are areas to build, not diagnoses. Only treat a topic as weak when the lea
 | das gefällt nicht mir | position of pronoun and nicht | das gefällt mir nicht |
 | ich will mein Ehemann anrufen | case after the verb | ich will meinen Ehemann anrufen |
 
-One further attempt ("Was willst du change morgen, dass du kannst lernen?") is not logged until the learner confirms what it was meant to say.
+The sentence "Was willst du change morgen, dass du kannst lernen?" was a translation exercise. The intended meaning was "What will you change tomorrow so that you can keep learning?" The learner did not yet know the German for "change" and "keep (doing)", so this shows a vocabulary gap for those two words, not a grammar weakness.
 
 ### Four different situations (teach each differently)
 
@@ -74,14 +77,18 @@ One further attempt ("Was willst du change morgen, dass du kannst lernen?") is n
 3. The rule is known but cannot be applied quickly while speaking: speed and repetition in communication.
 4. A sentence is understood but cannot yet be produced spontaneously: guided production, then freer production.
 
-A single mistake is not a diagnosis. Using English for one exercise, when asked to express an idea not yet formulable in German, does not show a habit and must not be recorded as a weakness.
+### English use
+
+The learner does not mix English into their German speech. They write English only to an AI tutor to ask what a word means in German ("what is change in German?"). That is a normal way to ask for a missing word. Never record it as a habit or weakness.
+
+A single mistake is not a diagnosis.
 
 ## 6. How the learner wants to learn
 
 The system should:
 
 1. Teach natural, everyday Standard German, with suitable spoken expressions and correct written German.
-2. Use realistic situations: everyday life, family, university, work, conversations, future Ausbildung.
+2. Use realistic situations: everyday life, family, university, work, conversations, accounting and Ausbildung.
 3. Teach expressions, vocabulary and sentence patterns in context.
 4. Build thinking directly in German.
 5. Let the learner attempt an answer before any correction is shown.
@@ -107,7 +114,6 @@ Six 30-minute blocks per day must together develop: listening, spontaneous speak
 
 ## 8. Open items for later stages
 
-- Which B2 exam, and when.
-- Whether the Ausbildung field is already chosen (existing project files assume accounting; the learner has not said so in this profile).
-- Meaning of the unlogged sentence in section 5.
+- Final B2 exam choice and date (ÖSD is likely).
 - Days 1 to 30 are not in this repository, so the earlier course content is unknown.
+- Project files `SYLLABUS.md` and `README.md` still say "Goethe B2" and "Day 240 = Prüfungstag". Resolve in a later stage; not changed in Prompt 1.
