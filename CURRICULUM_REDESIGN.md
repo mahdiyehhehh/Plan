@@ -2,6 +2,8 @@
 
 Date: 2026-12-06. Learner position: Day 37, Block 2, developing A2 (not changed by this prompt). Sources read in full: `LEARNER_PROFILE.md`, `CURRICULUM_AUDIT.md`, `LEARNING_METHODOLOGY.md`, `SYLLABUS.md`, `README.md`, `UPGRADE_PLAN.md`. Implementation inspected: `app.js` (`GERMAN_DAYS`, `PHASES`), `days-meta.js`, the Week 12 file `days-108-114.js`.
 
+Update 2026-12-06 (learner's request): the exam choice is now due by **Day 155** (Gate 3), not Day 220. Day 220 stays only as the hard latest fallback. Nothing is chosen yet.
+
 This file is the plan of record for Days 37 to 240 and the Day 241 to 260 extension. It does not add lesson pages, features or code. Anything that needs code or new lesson files is listed in section 9.
 
 ## 0. What was verified before designing
@@ -39,6 +41,7 @@ Tags: **Retain**, **Reorder**, **Strengthen**, **Reduce**, **Replace**, **Add**,
 | 11 | The professional track continues weekly: instructions and clarifying questions from the start, then Buchführung language, invoicing, Mahnwesen, Bilanz and GuV words, Steuern language, meetings and Protokoll, contract, interview. Language first; no accounting course. | Strengthen | Audit §10; profile §1 (highest priority at first). |
 | 12 | A university thread appears on speaking-and-writing days. | Add | Profile §1 (university student); user request. |
 | 13 | English-to-German translation items on existing pages are done as **situation prompts in German** (see section 9 for the page-level fix later). | Strengthen | Audit §3 item 3. |
+| 14 | The exam choice is due by Day 155 (Gate 3), so exam-format work can start early. Day 220 is only the hard latest day. | Replace | Learner's request 2026-12-06: booking can need notice and format practice works better with time. |
 
 ---
 
@@ -119,7 +122,7 @@ L uses the project's real-German links (`ext-resources.js`, Audit §1) and any r
 | **Optional enrichment** | Extra practice that never replaces core | Legacy lessons in `app.js` for the same topic; Top-Thema and Nachrichtenleicht reading; Easy German listening; legacy idioms (legacy Day 229); the C1 outlook (legacy Day 240) |
 | **Exam-specific** | Only after the learner chooses | Days 220 to 224 (format practice); official sample papers; booking and registration; exam timing and scoring maps |
 
-No exam is assumed. Days 220 to 224 contain a comparison day so that the choice (ÖSD is likely, telc, Goethe or another accepted exam are possible) is made from official documents.
+No exam is assumed. The learner chooses by Day 155 (Gate 3, section 6) after comparing the official documents of the candidates (ÖSD is likely; telc, Goethe or another accepted exam are possible). Days 220 to 224 then use the chosen format. If no choice has been made by Day 220, Day 220 is the hard latest day.
 
 ---
 
@@ -329,12 +332,12 @@ Every row says what the learner can do at the end of the day. "Page" means an ex
 
 | Day | Type | Focus | You can ... | Strands and review |
 |---|---|---|---|---|
-| 150 | T | New: Konjunktiv II Vergangenheit I (hätte, wäre plus Partizip) | Express regrets ("Ich hätte früher anfangen sollen.") | |
+| 150 | T | New: Konjunktiv II Vergangenheit I (hätte, wäre plus Partizip) | Express regrets ("Ich hätte früher anfangen sollen.") | Exam choice: start comparing the official documents (ÖSD, telc, Goethe, others) with your husband or a tutor |
 | 151 | T | New: unreal conditions in the past | Talk about an alternative past in 4 sentences | |
 | 152 | T | New (source: interview drafts in the unused files): interview B2 I, motivation | Give a 2-minute answer to "Warum möchten Sie diese Ausbildung?" | P |
 | 153 | T | New: interview B2 II, strengths, weaknesses, "in five years" | Answer follow-up questions diplomatically | P |
 | 154 | T | New: interview III, your questions and salary talk | Ask 3 questions to an employer; understand a fast interviewer | P; I-C |
-| 155 | R / Gate 3 | Gate 3 part 1 | **Gate 3, part 1:** unseen listening, reading and writing at B1 to B2 | See section 6 |
+| 155 | R / Gate 3 | Gate 3 part 1 | **Gate 3, part 1:** unseen listening, reading and writing at B1 to B2 | See section 6. **Exam choice due today: the learner decides (needs approval)** |
 | 156 | S / Gate 3 | Gate 3 part 2 | **Gate 3, part 2:** recorded mock interview and a 3-minute talk on future plans | U: a talk with a university adviser; L3 |
 
 ### Week 19 (Days 157 to 163): indem, sodass, meetings. Level B2.
@@ -445,11 +448,11 @@ Every row says what the learner can do at the end of the day. "Page" means an ex
 | 218 | R | Review week 27 | Mixed retrieval, Weeks 24 to 27 | |
 | 219 | S | Targeted training 2 | A spoken and written task on target 1 | U |
 
-### Week 28 (Days 220 to 226): exam-format familiarization (conditional) and free communication.
+### Week 28 (Days 220 to 226): exam-format familiarization (after the choice) and free communication.
 
 | Day | Type | Focus | You can ... | Strands and review |
 |---|---|---|---|---|
-| 220 | T | Exam choice from official documents | Compare formats of ÖSD, telc, Goethe or another accepted exam; learner decides and the choice is recorded | **Needs learner approval** |
+| 220 | T | Confirm the exam choice (made by Day 155) | Check the chosen exam's official format, dates and registration; if no choice has been made yet, choose today (latest day) | **Needs learner approval only if not yet chosen** |
 | 221 | T | Reading format practice | Do a sample reading paper in the chosen format | Exam-specific |
 | 222 | T | Listening format practice | Do a sample listening paper | Exam-specific |
 | 223 | T | Writing format practice | Do a sample writing task and self-score | Exam-specific |
@@ -531,14 +534,14 @@ These days teach German for these situations. They do not teach accounting rules
 ## 6. Checkpoints that measure ability
 
 **Every S day:** one recorded unprepared performance, rubric-checked.
-**Unseen checks 1 to 6 (R days):** Days 57, 78 (Gate 1), 99, 113, 120 (Gate 2), 141, 155 (Gate 3), 169, 183 (Gate 4). Checks 2 and later include a short unseen writing task where marked.
+**Unseen checks (R days):** Days 57, 78 (Gate 1), 99, 113, 120 (Gate 2), 141, 155 (Gate 3), 169, 183 (Gate 4). The numbered checks in section 3 are Check 1 (Day 57), Check 3 (Day 99), Check 4 (Day 113), Check 5 (Day 141) and Check 6 (Day 169); the gates take the place of Check 2 and later gate days. Checks after Gate 1 include a short unseen writing task where marked.
 **Baseline:** one recording on Day 37 or Day 44 to compare later growth.
 
 | Gate | Days | What it must show (working criteria, calibrate later) |
 |---|---|---|
 | 1 | 78 to 79 | A2+ in all four skills on unseen tasks, on at least 2 occasions in total (Days 57 and 78 count); the error log shows no open item in status Recurring older than 3 weeks |
 | 2 | 120 to 121 | B1 criteria in `LEARNING_METHODOLOGY.md` §10.3 in all four skills; about 70% or a satisfactory rubric rating on unseen tasks |
-| 3 | 155 to 156 | B1 solid and B2 tasks at least half manageable |
+| 3 | 155 to 156 | B1 solid and B2 tasks at least half manageable. **The learner chooses the exam on Day 155.** |
 | 4 | 183 to 184 | B2 tasks manageable in all four skills; any skill more than one level below target triggers a targeted plan |
 
 **Gate rules:** a gate does not fail the learner. It changes the next three weeks: the Flex days and optional enrichment are replaced by work on the weakest skill. Two consecutive gates showing the same weak skill make the extension (Days 241 to 260) more likely and are noted in the decision on Day 240. The threshold values are placeholders until the exam is chosen and its official scoring rules are checked.
@@ -579,7 +582,7 @@ The exam itself is separate and depends on the chosen exam's registration dates.
 **Needs your approval**
 
 1. **The decision to keep Days 38 to 107 pages in the current order** with strands, rather than reordering topics.
-2. **Exam choice** (Day 220 as the latest decision day; earlier is better because registration dates can be far ahead). Nothing is selected by this plan.
+2. **Exam choice** (due Day 155; Day 220 is only the hard latest fallback). Nothing is selected by this plan.
 3. **Treating legacy Days 108 to 240 as superseded** (they stay in `app.js` as optional enrichment).
 4. **The working thresholds** (about 70%, gate timing, unseen check frequency).
 5. **Using the unused part files as source material** (not deleting them).
