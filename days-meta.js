@@ -127,5 +127,19 @@ window.DAY_META = {
   92: {file: "days-87-93.js", topic: "Week 9 review and test",
     titles: ["Word check", "Passiv check: wird, wurde or muss ... werden?", "Mixed test", "Conversation and reading", "Dictation", "Speak and self-check"]},
   93: {file: "days-87-93.js", topic: "Speaking and writing: the office, the festival and the food",
-    titles: ["20 useful phrases", "Family conversation", "Speaking questions", "Write to a family member", "Write a formal email: reporting the invoice discrepancy", "Check and record"]}
+    titles: ["20 useful phrases", "Family conversation", "Speaking questions", "Write to a family member", "Write a formal email: reporting the invoice discrepancy", "Check and record"]},
+  94: {file: "days-94-100.js", topic: "Polite requests: könnte, würde and dürfte",
+    titles: ["20 new words: asking politely at work", "Grammar: Konjunktiv II for polite requests", "Practice: make the request polite", "Dialogue: a polite request to Frau Hartmann", "Read: Zwei Nachrichten", "Say it aloud and write: two polite requests"]},
+  95: {file: "days-94-100.js", topic: "Wishes: ich hätte gern, ich wäre froh, wenn ich ... hätte",
+    titles: ["20 new words: wishes and dreams", "Grammar: wishes with hätte, wäre and würde", "Practice: hätte, wäre or würde?", "Dialogue: three wishes", "Read: Ein freier Tag", "Say it aloud and write: my wishes"]},
+  96: {file: "days-94-100.js", topic: "Advice: du solltest, an deiner Stelle würde ich, wie wäre es mit ...?",
+    titles: ["20 new words: advice and decisions", "Grammar: giving advice politely", "Practice: give advice", "Dialogue: advice before an interview", "Read: Frage und Antwort", "Say it aloud and write: advice to a friend"]},
+  97: {file: "days-94-100.js", topic: "A customer conversation: advising, recommending and offering",
+    titles: ["20 new words: customers and offers", "Grammar: polite phrases for a customer conversation", "Practice: advise a customer", "Dialogue: a new customer", "Read: eine E-Mail an einen Kunden", "Say it aloud and write: an email to a customer"]},
+  98: {file: "days-94-100.js", topic: "A complaint and the telephone: politely and clearly",
+    titles: ["20 new words: complaints and solutions", "Grammar: how to complain politely", "Practice: complain politely", "Dialogue: a complaint on the phone", "Read: eine Beschwerde per E-Mail", "Say it aloud and write: a complaint"]},
+  99: {file: "days-94-100.js", topic: "Week 10 review and test",
+    titles: ["Word check", "Konjunktiv II check: forms and use", "Mixed test", "Conversation and reading", "Dictation", "Speak and self-check"]},
+  100: {file: "days-94-100.js", topic: "Day 100: speaking and writing: requests, wishes, advice and complaints",
+    titles: ["20 useful phrases", "Family conversation: wishes and advice", "Speaking questions", "Write to a family member", "Write a formal email: a complaint about an invoice", "Check and record"]}
 };
