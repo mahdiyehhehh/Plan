@@ -32,11 +32,12 @@ The work below is delivered in 3 steps. Each step is pushed to `main`, and the n
 - Tested in a browser simulation (jsdom): Days 37, 38, 42, 45, 58 render with no console errors, typed check, framework, role-play and mistake log save only under `german.speak`, existing keys and `dayN.v1` ticks untouched, Speaking lab opens all four tabs.
 - Known limits: listening still uses one browser voice. Role-play answers are not marked by the app. Days 59 to 240 come in Step 3.
 
-### Step 3 progress (updated 2026-12-05)
+### Step 3 progress (updated 2026-12-06)
 
-- Written and registered in `days-meta.js`: Days 31 to 93 (weeks 1 to 9, 63 days). Each day has six blocks; Day 87 to 93 added in `days-87-93.js` (passive in the Präteritum, Belege and Ablage, Rechnungsprüfung, Feste und Traditionen, Essen, telling a story with Perfekt and Passiv, week 9 review and test, speaking and writing). The role-plays `invoice` and `fest` are added to `SPEAK_DATA.scenes` from the top of `days-87-93.js`.
+- Written and registered in `days-meta.js`: Days 31 to 100 (weeks 1 to 10, 70 days). Each day has six blocks. Week 9 (Days 87 to 93) is in `days-87-93.js`. Week 10 (Days 94 to 100) is in `days-94-100.js`: Konjunktiv II for polite requests, wishes, advice, a customer conversation, a complaint and the telephone, week 10 review and test, speaking and writing.
+- Unused files: the part files `days-73-74.js`, `days-75-76.js`, `days-77-79.js`, `days-80-81.js`, `days-82-84.js`, `days-85-86.js`, `days-87-88.js`, `days-89-91.js` and `days-92-93.js` are not listed in `days-meta.js`. Days 73 to 93 are live through the older files. To be decided: delete them, or switch `days-meta.js` to them.
 - Remaining, in this order:
-  - **Step 3a, 13 pushes: weeks 10 to 22, Days 94 to 184.** Week 10 (Days 94 to 100) is next. Includes the B1 checkpoint on Day 120, then B2 connectors, nominalization, participles, indirect speech and pro/contra.
+  - **Step 3a, 12 pushes: weeks 11 to 22, Days 101 to 184.** Week 11 (Days 101 to 107) is next: während, bevor, nachdem, seit, falls and the Plusquamperfekt for life stories, plus Betrieb, Berufsschule and the Ausbildungsvertrag. Includes the B1 checkpoint on Day 120, then B2 connectors, nominalization, participles, indirect speech and pro/contra.
   - **Step 3b, 8 pushes: weeks 23 to 30, Days 185 to 240.** Exam phase: mocks and error analysis in Goethe, ÖSD and TELC formats.
   - **Step 3c, 1 push: the Day 240 exit page.** "B2-ready" is computed from mock scores and the speaking checklist, not from finishing the lessons.
 - Rule kept: a new day is added to `days-meta.js` in the same push as its lesson file, so no day is written but unopenable.
