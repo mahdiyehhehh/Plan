@@ -115,5 +115,5 @@ Six 30-minute blocks per day must together develop: listening, spontaneous speak
 ## 8. Open items for later stages
 
 - Final B2 exam choice and date (ÖSD is likely).
-- Days 1 to 30 are not in this repository, so the earlier course content is unknown.
+- Days 1 to 30 are in the repository as the legacy A1 lessons in `app.js` (`GERMAN_DAYS`, one or two short lessons per day; verified 2026-12-06). They are not six-block day pages. What the learner studied or mastered in them is not recorded here.
 - Project files `SYLLABUS.md` and `README.md` still say "Goethe B2" and "Day 240 = Prüfungstag". Resolve in a later stage; not changed in Prompt 1.
