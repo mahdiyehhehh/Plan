@@ -281,5 +281,19 @@ window.DAY_META = {
   169: {file: "days-164-170.js", topic: "Week 20 review and Unseen check 6: mixed Weeks 17 to 20",
     titles: ["Words from earlier weeks, by meaning", "Unseen check 6, part 1: listening (material from outside the app)", "Unseen check 6, part 2: reading (material from outside the app)", "Mixed test: Weeks 17 to 20", "Dictation and error repair", "Speak, record and plan"]},
   170: {file: "days-164-170.js", topic: "Day 170: speaking and writing: the news, a report and a summary",
-    titles: ["20 useful phrases", "Listening: a conversation about a news item", "Speaking questions", "Write a text about the news", "Write a Bericht", "Check and record"]}
+    titles: ["20 useful phrases", "Listening: a conversation about a news item", "Speaking questions", "Write a text about the news", "Write a Bericht", "Check and record"]},
+  171: {file: "days-171-177.js", topic: "Genitiv in use: des Vertrags, der Firma, der Mitarbeiter",
+    titles: ["20 words: work, documents and the Genitiv", "The rule: the Genitiv, its endings and prepositions", "Practice: Genitiv forms and sentences", "Dialogue: who is responsible?", "Read: Die Aufgaben der Abteilung", "Say it aloud and write: a team and its tasks"]},
+  172: {file: "days-171-177.js", topic: "Funktionsverbgefüge I: Rücksprache halten, Stellung nehmen, zur Verfügung stellen",
+    titles: ["20 phrases: consulting, deciding, informing", "The rule: noun + verb phrases (Funktionsverbgefüge)", "Practice: complete and rewrite", "Dialogue: a quick consultation", "Read: Fortbildung: bitte um Stellungnahme", "Say it aloud and write: an email to your supervisor"]},
+  173: {file: "days-171-177.js", topic: "Funktionsverbgefüge II and word formation: -ung, -keit, compound nouns",
+    titles: ["20 phrases and words: processes and word parts", "The rule: more Funktionsverbgefüge and word formation", "Practice: nouns, compounds and phrases", "Dialogue: what does this word mean?", "Read: Neues Zeiterfassungssystem", "Say it aloud and write: a notice to colleagues"]},
+  174: {file: "days-171-177.js", topic: "Arbeitsvertrag language: Probezeit, Kündigungsfrist, Urlaub",
+    titles: ["20 words: the Arbeitsvertrag", "The rule: how to read a clause and ask about it", "Practice: clauses and questions", "Dialogue: questions before the signature", "Read: Auszug aus einem Arbeitsvertrag", "Say it aloud and write: questions about a contract"]},
+  175: {file: "days-171-177.js", topic: "Kündigung, your rights and the home office: asking formally",
+    titles: ["20 words: ending a job, rights and the home office", "The rule: asking formally about your rights", "Practice: asking, reporting and conceding", "Dialogue: the home office and the notice period", "Read: Vereinbarung zum Homeoffice", "Say it aloud and write: a formal question to the Personalabteilung"]},
+  176: {file: "days-171-177.js", topic: "Week 21 review: mixed Weeks 18 to 21",
+    titles: ["Words from earlier weeks, by meaning", "Test A: Week 21 (12 points, 40 percent)", "Tests B and C: Week 20 and Weeks 18 to 19 (18 points)", "Listen and respond: a question about a contract", "Dictation and error repair", "Speak, record and plan"]},
+  177: {file: "days-171-177.js", topic: "Day 177: speaking and writing: working life, a contract question and a student job",
+    titles: ["20 useful phrases", "Listening: a conversation about a student job", "Speaking questions", "Write a discussion text", "Write a formal question about a contract", "Check and record"]}
 };
