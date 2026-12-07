@@ -267,5 +267,19 @@ window.DAY_META = {
   162: {file: "days-157-163.js", topic: "Week 19 review: mixed Weeks 16 to 19",
     titles: ["Words from earlier weeks, by meaning", "Test A: Week 19 (12 points, 40 percent)", "Tests B and C: Week 18 and Weeks 16 to 17 (18 points)", "Listen and respond: after the meeting", "Dictation and error repair", "Speak, record and plan"]},
   163: {file: "days-157-163.js", topic: "Day 163: speaking and writing: society and integration, a meeting, the Protokoll",
-    titles: ["20 useful phrases", "Listening: das Tandemprogramm an der Universität", "Speaking questions", "Write a debate text", "Write a Protokoll", "Check and record"]}
+    titles: ["20 useful phrases", "Listening: das Tandemprogramm an der Universität", "Speaking questions", "Write a debate text", "Write a Protokoll", "Check and record"]},
+  164: {file: "days-164-170.js", topic: "Konjunktiv I: forms for er, sie, es (er sei, sie habe, er komme)",
+    titles: ["20 words: reporting what somebody said", "The rule: forming the Konjunktiv I", "Practice: forms and sentences", "Dialogue: what did Frau Keller say?", "Read: Meldung aus Lindbach", "Say it aloud and write: what he said"]},
+  165: {file: "days-164-170.js", topic: "Indirect speech: statements, questions and requests; Konjunktiv II as a substitute",
+    titles: ["20 words: questions, answers and requests", "The rule: statements, questions, requests and the substitute", "Practice: statements, questions, requests", "Dialogue: what did the city office say?", "Read: Sperrung der Müllerbrücke", "Say it aloud and write: what was said"]},
+  166: {file: "days-164-170.js", topic: "Understanding the news: headline, lead and the main facts",
+    titles: ["20 words: the news", "The rule: the parts of a news text", "Practice: find the facts", "Dialogue: what does the news say?", "Read: Zugausfälle auf der Strecke Lindbach–Hartenau", "Say it aloud and write: the main facts"]},
+  167: {file: "days-164-170.js", topic: "Writing a Bericht: facts in order, neutral language",
+    titles: ["20 words: writing a Bericht", "The rule: the four parts of a Bericht", "Practice: write it like a Bericht", "Dialogue: what should the report contain?", "Read: a model Bericht", "Say it aloud and write: a short Bericht"]},
+  168: {file: "days-164-170.js", topic: "Summarising: the main points of a text in your own words",
+    titles: ["20 words: summarising", "The rule: five steps and the language of a summary", "Practice: summarise", "Dialogue: can you tell me what the article says?", "Read: a text and a summary", "Say it aloud and write: a summary"]},
+  169: {file: "days-164-170.js", topic: "Week 20 review and Unseen check 6: mixed Weeks 17 to 20",
+    titles: ["Words from earlier weeks, by meaning", "Unseen check 6, part 1: listening (material from outside the app)", "Unseen check 6, part 2: reading (material from outside the app)", "Mixed test: Weeks 17 to 20", "Dictation and error repair", "Speak, record and plan"]},
+  170: {file: "days-164-170.js", topic: "Day 170: speaking and writing: the news, a report and a summary",
+    titles: ["20 useful phrases", "Listening: a conversation about a news item", "Speaking questions", "Write a text about the news", "Write a Bericht", "Check and record"]}
 };
