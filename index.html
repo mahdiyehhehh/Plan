@@ -6,6 +6,7 @@
 <title>7 Day Plan — Weekly Tracker</title>
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ausbildung.css">
 </head>
 <body>
 
@@ -33,6 +34,7 @@
     <button data-view="month">Month</button>
     <button data-view="year">Year</button>
     <button data-view="german" class="german-nav-btn">A1 → B2</button>
+    <button data-view="ausbildung">Ausbildung</button>
   </nav>
 
   <div class="chrome-actions">
@@ -283,6 +285,11 @@
     </div>
   </section>
 
+  <!-- AUSBILDUNG VIEW (code in ausbildung.js and ausbildung.css) -->
+  <section id="ausbildungView" class="view hidden">
+    <div class="au-page" id="auToday"><!-- injected by ausbildung.js --></div>
+  </section>
+
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -301,5 +308,6 @@
 <script src="mastery-core.js"></script>
 <script src="ext-mastery.js"></script>
 <script src="ext-speak.js"></script>
+<script src="ausbildung.js"></script>
 </body>
 </html>
