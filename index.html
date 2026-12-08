@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>7 Day Plan — Weekly Tracker</title>
+<title>Ausbildung Plan</title>
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="ausbildung.css">
@@ -16,7 +16,7 @@
     <span class="chrome-word">7 Days Plan</span>
   </div>
 
-  <div class="chrome-weeknav">
+  <div class="chrome-weeknav" style="display:none">
     <button id="prevWeek" class="mini-arrow" aria-label="Previous week">
       <svg viewBox="0 0 24 24" width="12" height="12"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
@@ -30,11 +30,8 @@
   </div>
 
   <nav class="view-switch" id="viewSwitch">
-    <button data-view="week" class="active">Week</button>
-    <button data-view="month">Month</button>
-    <button data-view="year">Year</button>
-    <button data-view="german" class="german-nav-btn">A1 → B2</button>
-    <button data-view="ausbildung">Ausbildung</button>
+    <button data-view="ausbildung" class="active">Ausbildung</button>
+    <button data-view="german" class="german-nav-btn">German → B2</button>
   </nav>
 
   <div class="chrome-actions">
@@ -51,7 +48,7 @@
 <main id="app">
 
   <!-- WEEK VIEW — the entire planner as one fit-to-screen sheet -->
-  <section id="weekView" class="view stage-view">
+  <section id="weekView" class="view stage-view hidden">
     <div class="planner-stage" id="plannerStage">
       <div class="planner-canvas" id="plannerCanvas">
 
@@ -176,7 +173,7 @@
     </div>
   </section>
 
-  <!-- GERMAN A1 → B2 VIEW -->
+  <!-- GERMAN → B2 VIEW -->
   <section id="germanView" class="view hidden">
     <div class="report-page german-page">
 
@@ -286,7 +283,7 @@
   </section>
 
   <!-- AUSBILDUNG VIEW (code in ausbildung.js and ausbildung.css) -->
-  <section id="ausbildungView" class="view hidden">
+  <section id="ausbildungView" class="view">
     <div class="au-page" id="auToday"><!-- injected by ausbildung.js --></div>
   </section>
 
@@ -309,5 +306,12 @@
 <script src="ext-mastery.js"></script>
 <script src="ext-speak.js"></script>
 <script src="ausbildung.js"></script>
+<script>
+/* Open on the Ausbildung tab. The Week, Month and Year sections stay in the page (hidden) so no saved data is touched. */
+document.addEventListener("DOMContentLoaded", function(){
+  var b = document.querySelector('#viewSwitch button[data-view="ausbildung"]');
+  if(b) b.click();
+});
+</script>
 </body>
 </html>
