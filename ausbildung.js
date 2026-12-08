@@ -15,13 +15,30 @@
    The first card appears on the first Persian 1st after the app first ran this code.
    Persian dates use Intl "en-US-u-ca-persian-nu-latn" (not yet tested in a browser);
    if the browser cannot do it, the saving part switches itself off.
-   Next step: video setting. */
+   Step 5 done: video setting. state.ausbildung.video = {on, every, done:{"37":{s:"watched"|"skipped"}}}.
+   About every 3 days (the learner can change it, or switch it off) a light-day card suggests ONE
+   German accounting video. It is only a suggestion: watch it, or skip it. The count is by DAY NUMBER,
+   not the calendar. Watched and skipped both start the next gap. No video links are stored:
+   the card only gives a search word and a YouTube search link. Free, nothing to install.
+   Next step: ask the learner. */
 (function(){
   "use strict";
   var MIRROR = "sevenDayPlan.ausbildung.mirror";
   var START_DAY = 37; /* Day 37 on 8 Dec 2026, as stated by the learner */
   var INTERVALS = [1,2,4,8,16,30];
   var DEFAULT_AMOUNT = 10;
+  var DEFAULT_EVERY = 3;
+  /* Search words for the video suggestion (German accounting basics). Only ideas: the learner may search anything. */
+  var TOPICS = [
+    "Buchungssatz einfach erkl\u00e4rt",
+    "Umsatzsteuer und Vorsteuer einfach erkl\u00e4rt",
+    "Bilanz einfach erkl\u00e4rt",
+    "Inventur und Inventar erkl\u00e4rt",
+    "Kontenrahmen SKR03 erkl\u00e4rt",
+    "Abschreibung einfach erkl\u00e4rt",
+    "Steuerfachangestellte Ausbildung Alltag",
+    "Rechnung buchen Buchf\u00fchrung Grundlagen"
+  ];
   var PMONTHS = ["Farvardin","Ordibehesht","Khordad","Tir","Mordad","Shahrivar","Mehr","Aban","Azar","Dey","Bahman","Esfand"];
   var ITEMS = [
     {id:"german",    t:"German study",      d:"60\u201390 min. A short day beats a skipped day."},
@@ -158,6 +175,11 @@
     if(typeof sv.amount !== "number" || !(sv.amount > 0)){ sv.amount = DEFAULT_AMOUNT; changed = true; }
     if(typeof sv.since !== "string"){ sv.since = ""; changed = true; }
     if(!sv.done || typeof sv.done !== "object"){ sv.done = {}; changed = true; }
+    if(!a.video || typeof a.video !== "object"){ a.video = {on: true, every: DEFAULT_EVERY, done: {}}; changed = true; }
+    var vd = a.video;
+    if(typeof vd.on !== "boolean"){ vd.on = true; changed = true; }
+    if(typeof vd.every !== "number" || !(vd.every >= 1 && vd.every <= 30)){ vd.every = DEFAULT_EVERY; changed = true; }
+    if(!vd.done || typeof vd.done !== "object"){ vd.done = {}; changed = true; }
     if(changed) save();
     return a;
   }
@@ -167,6 +189,54 @@
     var k = d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2);
     for(var i=0;i<BLOCKS.length;i++){ if(k>=BLOCKS[i].from && k<=BLOCKS[i].to) return i; }
     return k < BLOCKS[0].from ? 0 : BLOCKS.length-1;
+  }
+
+  /* Video suggestion (light-day idea). Due when no video was marked (watched or skipped) in the last
+     (every - 1) days before today. A mark made today keeps the card on screen, so the learner can change it. */
+  function videoLastBefore(a){
+    var last = null, n = 0;
+    Object.keys(a.video.done).forEach(function(k){
+      var dn = parseInt(k,10);
+      if(isFinite(dn) && dn < a.day){ n++; if(last === null || dn > last) last = dn; }
+    });
+    return {last:last, n:n};
+  }
+  function videoCard(a){
+    var v = a.video;
+    if(!v.on) return "";
+    var rec = v.done[a.day];
+    var lb = videoLastBefore(a);
+    var due = (lb.last === null) || (a.day - lb.last >= v.every);
+    if(!rec && !due) return "";
+    var topic = TOPICS[lb.n % TOPICS.length];
+    var link = '<a href="https://www.youtube.com/results?search_query='+encodeURIComponent(topic)+'" target="_blank" rel="noopener">Search: '+esc(topic)+'</a>';
+    var body;
+    if(rec && (rec.s === "watched" || rec.s === "skipped")){
+      body = '<p class="au-note">Marked: '+(rec.s==="watched" ? 'watched one' : 'skipped')+'. Next idea in about '+esc(v.every)+' day'+(v.every>1?'s':'')+'. No pressure either way.</p>'+
+        '<div class="au-actions"><button class="au-btn ghost" data-au-act="vundo">Change my answer</button></div>';
+    }else{
+      body = '<p class="au-note">'+link+'</p>'+
+        '<div class="au-actions">'+
+        '<button class="au-btn" data-au-act="vdone">I watched one</button>'+
+        '<button class="au-btn ghost" data-au-act="vskip">Skip</button></div>';
+    }
+    return '<hr class="au-sep">'+
+      '<p class="au-eyebrow">Light day idea</p>'+
+      '<h2 class="au-mh">One German accounting video</h2>'+
+      '<p class="au-sub">Only a suggestion. A short video, in German, about accounting. It does not replace the tick boxes above.</p>'+
+      body;
+  }
+
+  /* Video settings: switch it off, or change how often. Always shown at the end. */
+  function videoSettings(a){
+    var v = a.video;
+    return '<hr class="au-sep"><p class="au-eyebrow">Video suggestion</p>'+
+      '<p class="au-sub">About every few days you get the idea of one German accounting video. You can change how often, or switch it off.</p>'+
+      '<label class="au-item"><input type="checkbox" data-au-von="1"'+(v.on?' checked':'')+'>'+
+      '<span><span class="au-t">Suggest a video</span><span class="au-d">Off = the card never shows.</span></span></label>'+
+      '<div class="au-add"><label class="au-lbl" for="auEvery">Every how many days (1 to 30)</label>'+
+      '<input class="au-in" id="auEvery" type="number" inputmode="numeric" min="1" max="30" step="1" value="'+esc(v.every)+'" data-au-vevery="1"></div>'+
+      '<p class="au-note">Counted by your day number, not the calendar.</p>';
   }
 
   /* Saving suggestion card: shown from the 1st of a Persian month on, for that month only. */
@@ -303,10 +373,12 @@
         '<button class="au-btn" data-au-act="next">Next day \u2192</button>'+
         (a.day>1 ? '<button class="au-btn ghost" data-au-act="back">Back one day (fix a mistaken tap)</button>' : '')+
       '</div><p class="au-msg" id="auMsg"></p>'+
+      videoCard(a)+
       savingCard(a)+
       errorHtml(a)+
       monthHtml(a)+
-      savingSettings(a);
+      savingSettings(a)+
+      videoSettings(a);
     var w2 = $("auWrong"), r2 = $("auRight");
     if(w2) w2.value = wv;
     if(r2) r2.value = rv;
@@ -366,6 +438,20 @@
         var v = parseFloat(am.value);
         if(isFinite(v) && v > 0 && v <= 1000000){ a.saving.amount = Math.round(v*100)/100; save(); }
         render();
+        return;
+      }
+      var vo = e.target.closest("input[data-au-von]");
+      if(vo){
+        a.video.on = vo.checked;
+        save();
+        render();
+        return;
+      }
+      var ve = e.target.closest("input[data-au-vevery]");
+      if(ve){
+        var n2 = parseInt(ve.value,10);
+        if(isFinite(n2) && n2 >= 1 && n2 <= 30){ a.video.every = n2; save(); }
+        render();
       }
     });
     host.addEventListener("click", function(e){
@@ -385,6 +471,12 @@
       }else if(act === "svsaved"){ markSaving("saved");
       }else if(act === "svskip"){ markSaving("skipped");
       }else if(act === "svundo"){ markSaving("open");
+      }else if(act === "vdone" || act === "vskip"){
+        a.video.done[a.day] = {s: act === "vdone" ? "watched" : "skipped"};
+        save(); render();
+      }else if(act === "vundo"){
+        delete a.video.done[a.day];
+        save(); render();
       }else if(act === "adderr"){
         var wi = $("auWrong"), ri = $("auRight");
         var wr = wi ? wi.value.trim() : "", rt = ri ? ri.value.trim() : "";
