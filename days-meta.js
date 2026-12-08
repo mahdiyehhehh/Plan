@@ -337,5 +337,19 @@ window.DAY_META = {
   197: {file: "days-192-198.js", topic: "Week 24 review and Listening evidence set 1: mixed Weeks 21 to 24",
     titles: ["Words from earlier weeks, by meaning", "Evidence set 1, part A: everyday speech (audio from outside the app)", "Evidence set 1, part B: a talk with notes (audio from outside the app)", "Evidence set 1, part C: a discussion or a phone message (audio from outside the app)", "Mixed test and dictation: Weeks 21 to 24", "Listening evidence set 1: record it and plan Week 25"]},
   198: {file: "days-192-198.js", topic: "Day 198: speaking and writing: reply to what you heard, summarise a talk, a lecture",
-    titles: ["20 useful phrases", "Listening: a conversation about a lecture", "Speaking questions", "Reply orally to an unseen audio: a recorded task", "Write: a summary of a lecture and an email with a question", "Check and record, and prepare Week 25"]}
+    titles: ["20 useful phrases", "Listening: a conversation about a lecture", "Speaking questions", "Reply orally to an unseen audio: a recorded task", "Write: a summary of a lecture and an email with a question", "Check and record, and prepare Week 25"]},
+  199: {file: "days-199-205.js", topic: "Formal letter and email: structure and register",
+    titles: ["20 words: formal correspondence", "The rule: five parts and one register", "Practice: from informal to formal", "Dialogue: is this email too casual?", "Read: a formal letter", "Say it aloud and write: a formal email"]},
+  200: {file: "days-199-205.js", topic: "Opinion text: a position with concession and example",
+    titles: ["20 words: arguing in writing", "The rule: five paragraphs", "Practice: connect the ideas", "Dialogue: planning the text", "Read: a model opinion text", "Say it aloud and write: your opinion text"]},
+  201: {file: "days-199-205.js", topic: "Summary and report: accurate and neutral",
+    titles: ["20 words: summary and report", "The rule: summary versus report", "Practice: neutral and exact", "Dialogue: what happened this morning?", "Read: a text to summarise", "Say it aloud and write: a summary and a report"]},
+  202: {file: "days-199-205.js", topic: "Revision from a rubric: the second draft",
+    titles: ["20 words: revising a text", "The rule: four rounds, one thing at a time", "Practice: find and correct", "Dialogue: feedback on a draft", "Read: first and second draft", "Say it aloud and write: your second draft"]},
+  203: {file: "days-199-205.js", topic: "Writing against a time limit: plan, write, check",
+    titles: ["20 words: planning and time", "The rule: plan, write, check", "Practice: read the task, plan in notes", "Dialogue: I never finish", "Read: from task to notes to text", "Say it aloud and write: two timed texts"]},
+  204: {file: "days-199-205.js", topic: "Week 25 review and Writing evidence set 1: mixed Weeks 22 to 25",
+    titles: ["Words from earlier weeks, by meaning", "Evidence set 1, prompt A: a formal message (from outside the app)", "Evidence set 1, prompt B: an opinion text (from outside the app)", "Rubric and outside reader", "Mixed test and dictation: Weeks 22 to 25", "Writing evidence set 1: record it and plan Week 26"]},
+  205: {file: "days-199-205.js", topic: "Day 205: speaking and writing: explain your own text, respond to feedback, an email to the university",
+    titles: ["20 useful phrases", "Listening: a talk about a text", "Speaking questions", "Explain your own text: a recorded task", "Write: an email to the university", "Check and record, and prepare Week 26"]}
 };
