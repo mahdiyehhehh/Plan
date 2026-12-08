@@ -17,4 +17,12 @@
 .au-actions{display:grid;gap:8px;margin-top:16px;}
 .au-btn{min-height:50px;padding:10px 14px;font:inherit;font-size:15px;font-weight:700;color:var(--white);background:var(--black);border:1px solid var(--black);border-radius:var(--radius-md);cursor:pointer;}
 .au-btn.ghost{color:var(--black);background:transparent;border-color:var(--line-strong);font-size:13px;min-height:44px;}
+.au-btn:disabled{opacity:.4;cursor:default;}
 .au-msg{margin:10px 0 0;font-size:13px;font-weight:700;color:var(--red);}
+/* Step 2: monthly steps */
+.au-sep{border:0;border-top:1px solid var(--line);margin:22px 0 16px;}
+.au-mh{margin:0;font-size:22px;font-weight:800;line-height:1.2;}
+.au-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;}
+.au-more{margin:6px 2px 0;font-size:13px;}
+.au-more summary{cursor:pointer;font-weight:700;padding:8px 0;}
+.au-q{white-space:pre-wrap;padding:10px 12px;background:var(--offwhite);border:1px solid var(--line);border-radius:var(--radius-md);font-size:12px;color:var(--black);user-select:text;}

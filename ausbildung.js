@@ -1,10 +1,11 @@
-/* Ausbildung tab, step 1: today screen, Every Day tick boxes, manual day number.
+/* Ausbildung tab: today screen, Every Day tick boxes, manual day number, monthly steps.
    Data lives in state.ausbildung inside the app's own key "sevenDayPlan.v1".
    Uses the global `state` and saveData() from app.js. Never resets saved data.
    Safety copy: state.ausbildung is also mirrored to its own key, because
    "Restore backup" replaces the whole state. If a restored backup has no
    ausbildung data, the mirror is used to bring it back.
-   Next steps (one per reply): error log, monthly steps, $10 saving suggestion, video setting. */
+   Step 1 done: today screen. Step 2 done: monthly steps (from the PDF plan v2).
+   Next steps (one per reply): error log, $10 saving suggestion, video setting. */
 (function(){
   "use strict";
   var MIRROR = "sevenDayPlan.ausbildung.mirror";
@@ -15,6 +16,70 @@
     {id:"listening", t:"Listen",            d:"10 min. Nicos Weg (Deutsche Welle) is free."},
     {id:"mistakes",  t:"Mistakes notebook", d:"Write each mistake and its fix. Review weekly."}
   ];
+
+  /* Monthly steps. Source: Ausbildung_Germany_Plan_v2.pdf (unchanged).
+     Months are real calendar months (Gregorian), separate from the day number.
+     Nothing here is a promise of a visa, a job or an exam result. */
+  var EMBASSY_TEXT =
+    "Subject: Question about documents for a vocational training (Ausbildung) visa\n\n"+
+    "Dear Sir or Madam,\n"+
+    "I am planning to apply for a national visa for company-based vocational training (Ausbildung) in Germany. I have three questions:\n"+
+    "1. For this visa, do my Iranian school diploma and transcripts need embassy legalization, or only a German translation with the Ministry of Justice and Foreign Ministry stamps?\n"+
+    "2. Can I submit all my documents in one appointment, and are fees charged per document?\n"+
+    "3. Is there a TLScontact waiting list for this visa type, and when can I register?\n"+
+    "Thank you very much for your help.\n"+
+    "Kind regards, [My name]";
+  var BLOCKS = [
+    {id:"dec26", from:"2026-12", to:"2026-12", label:"December 2026",
+     tip:"Preparing only. No emails yet and no money to spend this month.",
+     items:[
+      {id:"list30",   t:"List 30 companies", d:"Steuerfachangestellte, Buchhaltung, or Kaufmann/Kauffrau f\u00fcr B\u00fcromanagement. Search the Bundesagentur f\u00fcr Arbeit portal, Make it in Germany, and tax-firm pages. Write: name, city, start date, language level, email."},
+      {id:"passport", t:"Check the passport", d:"It should be valid for 2+ years."},
+      {id:"certs",    t:"Find the school certificates", d:"Just find them. Spend no money yet."}
+    ]},
+    {id:"jan27", from:"2027-01", to:"2027-01", label:"January 2027",
+     tip:"First emails go out this month. Be honest about your level.",
+     items:[
+      {id:"cv",     t:"Write the German CV and a short intro email", d:""},
+      {id:"send5",  t:"Send 5 emails per week", d:"Be honest: A2 now, aiming for B2 before the start."},
+      {id:"quotes", t:"Get 3 price quotes from sworn translators in Iran", d:"Quotes only. Do not pay yet."},
+      {id:"embassy",t:"Send the 3 embassy questions", d:"Simple English. Keep the reply: an email answer is your proof.", more:{s:"Show the email text", x:EMBASSY_TEXT}}
+    ]},
+    {id:"feb27", from:"2027-02", to:"2027-02", label:"February 2027",
+     tip:"Full applications to the companies that replied.",
+     items:[
+      {id:"apps",     t:"Send full applications to companies that replied", d:""},
+      {id:"pitch",    t:"Practice: who I am, why accounting, why Germany", d:"Say it out loud."},
+      {id:"speakhour",t:"Speaking practice: 1 hour this week", d:"Tick when you did it. It comes back every week."}
+    ]},
+    {id:"marapr27", from:"2027-03", to:"2027-04", label:"March \u2013 April 2027",
+     tip:"Interviews. After each one, learn from it.",
+     items:[
+      {id:"interview",t:"After each interview: what went well, what to fix", d:"Write it down the same day."},
+      {id:"examchoice",t:"B2 exam: your choice, then book", d:"Your decision (ÖSD, telc or another), latest Day 220. Confirm the price before booking."}
+    ]},
+    {id:"mayjun27", from:"2027-05", to:"2027-06", label:"May \u2013 June 2027",
+     tip:"Documents only after a signed contract, and only what the embassy confirmed in writing.",
+     items:[
+      {id:"contract",t:"Goal: a signed training contract", d:"Not a promise. No contract by July: aim for October or the next intake."},
+      {id:"docs",    t:"Once signed: start the document steps the embassy confirmed in writing", d:"Passport, CV, certificates, contract, language certificate, photos."}
+    ]},
+    {id:"julaug27", from:"2027-07", to:"2027-08", label:"July \u2013 August 2027",
+     tip:"Book the flight only after the visa is approved.",
+     items:[
+      {id:"exam",    t:"Sit the B2 exam", d:""},
+      {id:"appt",    t:"Go to the visa appointment if one is offered", d:"No appointment? Keep the contract alive: ask the employer to hold the place or move the start."},
+      {id:"ins",     t:"Get quotes for short travel insurance", d:"It must allow people moving to Germany."},
+      {id:"sticker", t:"Ask TLScontact about the visa sticker", d:"Approved applicants may have to go to a German mission in a neighbouring country. Budget for it."}
+    ]},
+    {id:"sep27", from:"2027-09", to:"2027-12", label:"September 2027",
+     tip:"A delay is not a failure: ask the employer for the next intake.",
+     items:[
+      {id:"fly",    t:"Fly and start training", d:"No appointment yet? Ask the employer for the next intake."},
+      {id:"buffer", t:"Keep a small money buffer for the first weeks", d:"Pay usually begins after the first month."}
+    ]}
+  ];
+  var viewIdx = null; /* month block shown; null = the current month. Memory only. */
 
   function $(id){ return document.getElementById(id); }
   function msg(t){ var m=$("auMsg"); if(m) m.textContent = t || ""; }
@@ -41,8 +106,41 @@
     var a = state.ausbildung;
     if(typeof a.day !== "number" || a.day < 1){ a.day = START_DAY; changed = true; }
     if(!a.checks || typeof a.checks !== "object"){ a.checks = {}; changed = true; }
+    if(!a.steps || typeof a.steps !== "object"){ a.steps = {}; changed = true; }
     if(changed) save();
     return a;
+  }
+
+  function currentBlock(){
+    var d = new Date();
+    var k = d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2);
+    for(var i=0;i<BLOCKS.length;i++){ if(k>=BLOCKS[i].from && k<=BLOCKS[i].to) return i; }
+    return k < BLOCKS[0].from ? 0 : BLOCKS.length-1;
+  }
+
+  function monthHtml(a){
+    var idx = (viewIdx === null) ? currentBlock() : viewIdx;
+    var b = BLOCKS[idx];
+    var sc = a.steps[b.id] || {};
+    var n = 0;
+    b.items.forEach(function(i){ if(sc[i.id]) n++; });
+    var items = b.items.map(function(i){
+      var on = !!sc[i.id];
+      var more = i.more ? '<details class="au-more"><summary>'+i.more.s+'</summary><div class="au-q">'+i.more.x.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</div></details>' : '';
+      return '<li><label class="au-item'+(on?' done':'')+'">'+
+        '<input type="checkbox" data-aus="'+b.id+'|'+i.id+'"'+(on?' checked':'')+'>'+
+        '<span><span class="au-t">'+i.t+'</span>'+(i.d?'<span class="au-d">'+i.d+'</span>':'')+'</span></label>'+more+'</li>';
+    }).join("");
+    return '<hr class="au-sep">'+
+      '<p class="au-eyebrow">Monthly steps</p>'+
+      '<h2 class="au-mh">'+b.label+'</h2>'+
+      '<p class="au-sub">'+n+' of '+b.items.length+' done. '+b.tip+'</p>'+
+      '<ul class="au-list">'+items+'</ul>'+
+      '<div class="au-nav">'+
+        '<button class="au-btn ghost" data-au-act="mprev"'+(idx===0?' disabled':'')+'>\u2039 Earlier month</button>'+
+        '<button class="au-btn ghost" data-au-act="mnext"'+(idx===BLOCKS.length-1?' disabled':'')+'>Later month \u203a</button>'+
+      '</div>'+
+      '<p class="au-note">Source: your PDF plan (unchanged). No promise of a visa, a job or an exam result.</p>';
   }
 
   function render(){
@@ -70,7 +168,8 @@
       '<div class="au-actions">'+
         '<button class="au-btn" data-au-act="next">Next day \u2192</button>'+
         (a.day>1 ? '<button class="au-btn ghost" data-au-act="back">Back one day (fix a mistaken tap)</button>' : '')+
-      '</div><p class="au-msg" id="auMsg"></p>';
+      '</div><p class="au-msg" id="auMsg"></p>'+
+      monthHtml(a);
   }
 
   function init(){
@@ -78,22 +177,40 @@
     if(!host) return;
     ensure();
     host.addEventListener("change", function(e){
-      var cb = e.target.closest("input[data-au]");
-      if(!cb) return;
       var a = ensure();
-      var c = a.checks[a.day] || (a.checks[a.day] = {});
-      c[cb.dataset.au] = cb.checked;
-      save();
-      render();
+      var cb = e.target.closest("input[data-au]");
+      if(cb){
+        var c = a.checks[a.day] || (a.checks[a.day] = {});
+        c[cb.dataset.au] = cb.checked;
+        save();
+        render();
+        return;
+      }
+      var sb = e.target.closest("input[data-aus]");
+      if(sb){
+        var p = sb.dataset.aus.split("|");
+        var s = a.steps[p[0]] || (a.steps[p[0]] = {});
+        s[p[1]] = sb.checked;
+        save();
+        var open = host.querySelectorAll("details[open]").length;
+        render();
+        if(open){ var dd = host.querySelectorAll("details"); for(var i=0;i<dd.length;i++) dd[i].open = true; }
+      }
     });
     host.addEventListener("click", function(e){
       var b = e.target.closest("button[data-au-act]");
       if(!b) return;
       var a = ensure();
-      if(b.dataset.auAct === "next"){
+      var act = b.dataset.auAct;
+      if(act === "next"){
         if(confirm("Move to Day "+(a.day+1)+"? Day "+a.day+" stays saved.")){ a.day += 1; save(); render(); }
-      }else if(b.dataset.auAct === "back" && a.day > 1){
+      }else if(act === "back" && a.day > 1){
         if(confirm("Go back to Day "+(a.day-1)+"? Nothing is deleted.")){ a.day -= 1; save(); render(); }
+      }else if(act === "mprev" || act === "mnext"){
+        var i = (viewIdx === null) ? currentBlock() : viewIdx;
+        i += (act === "mnext") ? 1 : -1;
+        viewIdx = Math.max(0, Math.min(BLOCKS.length-1, i));
+        render();
       }
     });
     /* app.js hides its own four views. This listener shows or hides ours. */
@@ -102,7 +219,7 @@
       if(!b) return;
       var on = b.dataset.view === "ausbildung";
       $("ausbildungView").classList.toggle("hidden", !on);
-      if(on) render();
+      if(on){ viewIdx = null; render(); }
     });
   }
 
