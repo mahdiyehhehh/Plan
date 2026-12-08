@@ -393,5 +393,19 @@ window.DAY_META = {
   232: {file: "days-227-233.js", topic: "Evidence set 2, part 3: unseen speaking",
     titles: ["Words from earlier weeks, by meaning", "Evidence set 2, task A: an unprepared talk (topic from outside the app)", "Evidence set 2, task B: a discussion and a negotiation (a partner from outside the app)", "Evidence set 2, task C: visuals and a process, with questions (material from outside the app)", "Score the recordings: a rubric and an outside rater", "Record and compare with the diagnostic"]},
   233: {file: "days-227-233.js", topic: "Day 233: analysis and plan: Evidence set 2 against the Week 27 diagnostic",
-    titles: ["20 useful phrases", "Listening: a check-in with a learning coach", "Speaking questions", "Compare across all four skills: a recorded task", "Write: a comparison note and an email to the study advice", "Check and plan Week 30"]}
+    titles: ["20 useful phrases", "Listening: a check-in with a learning coach", "Speaking questions", "Compare across all four skills: a recorded task", "Write: a comparison note and an email to the study advice", "Check and plan Week 30"]},
+  234: {file: "days-234-240.js", topic: "Light review of the weakest area; small talk and networking",
+    titles: ["20 useful phrases: small talk and networking", "The rule: how to keep small talk going", "Practice: add a follow-up question", "Listening: small talk at a company event", "Light review of the weakest area (no new material)", "A three-minute small-talk exchange, recorded (a partner from outside the app)"]},
+  235: {file: "days-234-240.js", topic: "Evidence set 3, part 1: unseen reading and listening",
+    titles: ["Words from earlier weeks, by meaning", "Evidence set 3, reading (material from outside the app)", "Evidence set 3, listening (material from outside the app)", "A second reading task: another genre (material from outside the app)", "A second listening task: spoken instructions and messages (material from outside the app)", "Record and compare with the two earlier sets"]},
+  236: {file: "days-234-240.js", topic: "Evidence set 3, part 2: unseen writing",
+    titles: ["Words from earlier weeks, by meaning", "Evidence set 3, prompt A: a formal message (from outside the app)", "Evidence set 3, prompt B: an opinion text (from outside the app)", "Score the texts: a rubric and an outside reader", "Revise one text once", "Record and compare with the two earlier sets"]},
+  237: {file: "days-234-240.js", topic: "Evidence set 3, part 3: unseen speaking",
+    titles: ["Words from earlier weeks, by meaning", "Evidence set 3, task A: an unprepared talk (topic from outside the app)", "Evidence set 3, task B: a discussion and a negotiation (a partner from outside the app)", "Evidence set 3, task C: visuals and a process, with questions (material from outside the app)", "Score the recordings: a rubric and an outside rater", "Record and compare with the two earlier sets"]},
+  238: {file: "days-234-240.js", topic: "Evidence compilation: all four skills across the occasions",
+    titles: ["20 words: evidence and decision", "The rule: what counts as evidence, and what does not", "Compile reading and listening", "Compile writing and speaking", "Read the pattern: strongest and weakest skill", "The evidence record and a short talk"]},
+  239: {file: "days-234-240.js", topic: "Final targeted review and the application documents",
+    titles: ["20 useful phrases: the application", "Final targeted review of the weakest area", "Check your CV (from Day 63)", "Check your Anschreiben (from Day 77)", "Introduce yourself aloud: a short interview opening", "Prepare Day 240"]},
+  240: {file: "days-234-240.js", topic: "Day 240: the readiness decision",
+    titles: ["20 words: deciding", "The rule: three criteria and three outcomes", "Apply the criteria to your evidence", "Read the outcome and plan the next days", "Write the decision note", "Say the decision aloud and look ahead"]}
 };
