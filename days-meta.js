@@ -323,5 +323,19 @@ window.DAY_META = {
   190: {file: "days-185-191.js", topic: "Week 23 review and Reading evidence set 1: mixed Weeks 20 to 23",
     titles: ["Words from earlier weeks, by meaning", "Evidence set 1, part A: skim and detail (a text from outside the app)", "Evidence set 1, part B: stance and word guessing (a text from outside the app)", "Evidence set 1, part C: gap task (material from outside the app)", "Mixed test and dictation: Weeks 20 to 23", "Reading evidence set 1: record it and plan Week 24"]},
   191: {file: "days-185-191.js", topic: "Day 191: speaking and writing: retell a text, reply to it, an academic text",
-    titles: ["20 useful phrases", "Listening: a conversation about an academic text", "Speaking questions", "Retell a text: a recorded, unprepared task", "Write: a reply and an academic summary", "Check and record, and prepare Week 24"]}
+    titles: ["20 useful phrases", "Listening: a conversation about an academic text", "Speaking questions", "Retell a text: a recorded, unprepared task", "Write: a reply and an academic summary", "Check and record, and prepare Week 24"]},
+  192: {file: "days-192-198.js", topic: "Listening strategies: gist, detail, selective listening and notes",
+    titles: ["20 words: listening and notes", "The rule: three kinds of listening, three phases", "Practice: which kind of listening?", "Dialogue: I cannot keep up when I take notes", "Listen: a short talk, with notes", "Say it aloud and write: report from your notes"]},
+  193: {file: "days-192-198.js", topic: "Everyday conversations at natural speed: following two speakers",
+    titles: ["20 words: small words of spoken German", "The rule: spoken forms and the four questions", "Practice: spoken forms and small words", "Dialogue: what shall we do on Saturday?", "Listen: two students and a seminar group", "Say it aloud and write: report a conversation"]},
+  194: {file: "days-192-198.js", topic: "Talks, lectures and radio: summarise from notes",
+    titles: ["20 words: talks, lectures and radio", "The rule: the structure of a talk and the note sheet", "Practice: parts of a talk", "Dialogue: tell me what the lecture was about", "Listen: a short talk on multilingualism", "Say it aloud and write: a summary from notes"]},
+  195: {file: "days-192-198.js", topic: "Discussions: who argued what?",
+    titles: ["20 words: discussing and arguing", "The rule: the speaker table and the signals of a discussion", "Practice: who does what in a discussion?", "Dialogue: two voices on the radio", "Listen: a radio discussion on compulsory internships", "Say it aloud and write: who argued what"]},
+  196: {file: "days-192-198.js", topic: "Phone and office listening: take a message and act on instructions",
+    titles: ["20 words: the phone and the office", "The rule: the phone note, checking and the three-step instruction", "Practice: notes, numbers and steps", "Dialogue: a call at the Steuerbüro", "Listen: a voicemail with three steps", "Say it aloud and write: a phone note and a forwarded message"]},
+  197: {file: "days-192-198.js", topic: "Week 24 review and Listening evidence set 1: mixed Weeks 21 to 24",
+    titles: ["Words from earlier weeks, by meaning", "Evidence set 1, part A: everyday speech (audio from outside the app)", "Evidence set 1, part B: a talk with notes (audio from outside the app)", "Evidence set 1, part C: a discussion or a phone message (audio from outside the app)", "Mixed test and dictation: Weeks 21 to 24", "Listening evidence set 1: record it and plan Week 25"]},
+  198: {file: "days-192-198.js", topic: "Day 198: speaking and writing: reply to what you heard, summarise a talk, a lecture",
+    titles: ["20 useful phrases", "Listening: a conversation about a lecture", "Speaking questions", "Reply orally to an unseen audio: a recorded task", "Write: a summary of a lecture and an email with a question", "Check and record, and prepare Week 25"]}
 };
