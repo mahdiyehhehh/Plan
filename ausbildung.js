@@ -1,15 +1,18 @@
-/* Ausbildung tab: today screen, Every Day tick boxes, manual day number, monthly steps.
+/* Ausbildung tab: today screen, Every Day tick boxes, manual day number, monthly steps, error log.
    Data lives in state.ausbildung inside the app's own key "sevenDayPlan.v1".
    Uses the global `state` and saveData() from app.js. Never resets saved data.
    Safety copy: state.ausbildung is also mirrored to its own key, because
    "Restore backup" replaces the whole state. If a restored backup has no
    ausbildung data, the mirror is used to bring it back.
    Step 1 done: today screen. Step 2 done: monthly steps (from the PDF plan v2).
-   Next steps (one per reply): error log, $10 saving suggestion, video setting. */
+   Step 3 done: error log. state.ausbildung.errors = [{id, day, wrong, right, done:{1:true,...}}].
+   Reviews come back by DAY NUMBER (not calendar date): day + 1, 2, 4, 8, 16, 30.
+   Errors are never deleted. Next steps (one per reply): $10 saving suggestion, video setting. */
 (function(){
   "use strict";
   var MIRROR = "sevenDayPlan.ausbildung.mirror";
   var START_DAY = 37; /* Day 37 on 8 Dec 2026, as stated by the learner */
+  var INTERVALS = [1,2,4,8,16,30];
   var ITEMS = [
     {id:"german",    t:"German study",      d:"60\u201390 min. A short day beats a skipped day."},
     {id:"speaking",  t:"Speak out loud",    d:"10 min. Full sentences, correct der/die/das."},
@@ -56,7 +59,7 @@
      tip:"Interviews. After each one, learn from it.",
      items:[
       {id:"interview",t:"After each interview: what went well, what to fix", d:"Write it down the same day."},
-      {id:"examchoice",t:"B2 exam: your choice, then book", d:"Your decision (ÖSD, telc or another), latest Day 220. Confirm the price before booking."}
+      {id:"examchoice",t:"B2 exam: your choice, then book", d:"Your decision (\u00d6SD, telc or another), latest Day 220. Confirm the price before booking."}
     ]},
     {id:"mayjun27", from:"2027-05", to:"2027-06", label:"May \u2013 June 2027",
      tip:"Documents only after a signed contract, and only what the embassy confirmed in writing.",
@@ -83,6 +86,7 @@
 
   function $(id){ return document.getElementById(id); }
   function msg(t){ var m=$("auMsg"); if(m) m.textContent = t || ""; }
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
   function save(){
     try{
@@ -107,6 +111,7 @@
     if(typeof a.day !== "number" || a.day < 1){ a.day = START_DAY; changed = true; }
     if(!a.checks || typeof a.checks !== "object"){ a.checks = {}; changed = true; }
     if(!a.steps || typeof a.steps !== "object"){ a.steps = {}; changed = true; }
+    if(!Array.isArray(a.errors)){ a.errors = []; changed = true; }
     if(changed) save();
     return a;
   }
@@ -118,6 +123,44 @@
     return k < BLOCKS[0].from ? 0 : BLOCKS.length-1;
   }
 
+  /* Error log: one review task per error at a time (the next interval not yet done). */
+  function dueReviews(a){
+    var due = [];
+    a.errors.forEach(function(e){
+      for(var j=0;j<INTERVALS.length;j++){
+        var k = INTERVALS[j];
+        if(e.done && e.done[k]) continue;
+        if(e.day + k <= a.day) due.push({e:e, k:k});
+        break;
+      }
+    });
+    return due;
+  }
+
+  function errorHtml(a){
+    var due = dueReviews(a);
+    var items = due.map(function(r){
+      var late = a.day - (r.e.day + r.k);
+      return '<li><label class="au-item">'+
+        '<input type="checkbox" data-aur="'+esc(r.e.id)+'|'+r.k+'">'+
+        '<span><span class="au-t">'+esc(r.e.wrong)+'</span>'+
+        '<span class="au-d">Say it correctly out loud, then peek. Tick when you got it right.'+(late>0?' (late by '+late+' day'+(late>1?'s':'')+')':'')+'</span></span></label>'+
+        '<details class="au-more"><summary>Show the fix</summary><div class="au-q">'+esc(r.e.right)+'</div></details></li>';
+    }).join("");
+    return '<hr class="au-sep">'+
+      '<p class="au-eyebrow">Error log</p>'+
+      '<h2 class="au-mh">Review today</h2>'+
+      '<p class="au-sub">'+(due.length ? due.length+' to review.' : 'Nothing to review today.')+' '+a.errors.length+' in your log. Each mistake comes back after 1, 2, 4, 8, 16 and 30 days.</p>'+
+      (items ? '<ul class="au-list">'+items+'</ul>' : '')+
+      '<div class="au-add">'+
+        '<label class="au-lbl" for="auWrong">The mistake (what I wrote or said)</label>'+
+        '<input class="au-in" id="auWrong" type="text" maxlength="200" autocomplete="off">'+
+        '<label class="au-lbl" for="auRight">The fix</label>'+
+        '<input class="au-in" id="auRight" type="text" maxlength="200" autocomplete="off">'+
+        '<button class="au-btn" data-au-act="adderr">Add to error log</button>'+
+      '</div><p class="au-msg" id="auMsg2"></p>';
+  }
+
   function monthHtml(a){
     var idx = (viewIdx === null) ? currentBlock() : viewIdx;
     var b = BLOCKS[idx];
@@ -126,7 +169,7 @@
     b.items.forEach(function(i){ if(sc[i.id]) n++; });
     var items = b.items.map(function(i){
       var on = !!sc[i.id];
-      var more = i.more ? '<details class="au-more"><summary>'+i.more.s+'</summary><div class="au-q">'+i.more.x.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</div></details>' : '';
+      var more = i.more ? '<details class="au-more"><summary>'+i.more.s+'</summary><div class="au-q">'+esc(i.more.x)+'</div></details>' : '';
       return '<li><label class="au-item'+(on?' done':'')+'">'+
         '<input type="checkbox" data-aus="'+b.id+'|'+i.id+'"'+(on?' checked':'')+'>'+
         '<span><span class="au-t">'+i.t+'</span>'+(i.d?'<span class="au-d">'+i.d+'</span>':'')+'</span></label>'+more+'</li>';
@@ -156,6 +199,12 @@
         '<input type="checkbox" data-au="'+i.id+'"'+(on?' checked':'')+'>'+
         '<span><span class="au-t">'+i.t+'</span><span class="au-d">'+i.d+'</span></span></label></li>';
     }).join("");
+    /* keep half-typed text and open "Show" boxes across a re-render */
+    var w = $("auWrong"), r = $("auRight");
+    var wv = w ? w.value : "", rv = r ? r.value : "";
+    var openIdx = [];
+    var old = host.querySelectorAll("details");
+    for(var q=0;q<old.length;q++){ if(old[q].open) openIdx.push(q); }
     host.innerHTML =
       '<p class="au-eyebrow">Ausbildung \u00b7 Today</p>'+
       '<h1 class="au-day">Day '+a.day+'</h1>'+
@@ -169,7 +218,13 @@
         '<button class="au-btn" data-au-act="next">Next day \u2192</button>'+
         (a.day>1 ? '<button class="au-btn ghost" data-au-act="back">Back one day (fix a mistaken tap)</button>' : '')+
       '</div><p class="au-msg" id="auMsg"></p>'+
+      errorHtml(a)+
       monthHtml(a);
+    var w2 = $("auWrong"), r2 = $("auRight");
+    if(w2) w2.value = wv;
+    if(r2) r2.value = rv;
+    var nd = host.querySelectorAll("details");
+    for(var z=0;z<openIdx.length;z++){ if(nd[openIdx[z]]) nd[openIdx[z]].open = true; }
   }
 
   function init(){
@@ -192,9 +247,21 @@
         var s = a.steps[p[0]] || (a.steps[p[0]] = {});
         s[p[1]] = sb.checked;
         save();
-        var open = host.querySelectorAll("details[open]").length;
         render();
-        if(open){ var dd = host.querySelectorAll("details"); for(var i=0;i<dd.length;i++) dd[i].open = true; }
+        return;
+      }
+      var rb = e.target.closest("input[data-aur]");
+      if(rb){
+        var rp = rb.dataset.aur.split("|");
+        for(var i=0;i<a.errors.length;i++){
+          if(String(a.errors[i].id) === rp[0]){
+            if(!a.errors[i].done) a.errors[i].done = {};
+            a.errors[i].done[rp[1]] = rb.checked;
+            break;
+          }
+        }
+        save();
+        render();
       }
     });
     host.addEventListener("click", function(e){
@@ -211,6 +278,18 @@
         i += (act === "mnext") ? 1 : -1;
         viewIdx = Math.max(0, Math.min(BLOCKS.length-1, i));
         render();
+      }else if(act === "adderr"){
+        var wi = $("auWrong"), ri = $("auRight");
+        var wr = wi ? wi.value.trim() : "", rt = ri ? ri.value.trim() : "";
+        var m2 = $("auMsg2");
+        if(!wr || !rt){ if(m2) m2.textContent = "Write both the mistake and the fix."; return; }
+        a.errors.push({id: Date.now()+"-"+a.errors.length, day: a.day, wrong: wr, right: rt, done: {}});
+        if(save()){
+          wi.value = ""; ri.value = "";
+          render();
+          var m3 = $("auMsg2");
+          if(m3) m3.textContent = "Added. It comes back on Day "+(a.day+1)+".";
+        }
       }
     });
     /* app.js hides its own four views. This listener shows or hides ours. */

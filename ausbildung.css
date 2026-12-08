@@ -26,3 +26,8 @@
 .au-more{margin:6px 2px 0;font-size:13px;}
 .au-more summary{cursor:pointer;font-weight:700;padding:8px 0;}
 .au-q{white-space:pre-wrap;padding:10px 12px;background:var(--offwhite);border:1px solid var(--line);border-radius:var(--radius-md);font-size:12px;color:var(--black);user-select:text;}
+/* Step 3: error log */
+.au-add{display:grid;gap:6px;margin-top:14px;}
+.au-lbl{font-size:12px;font-weight:700;color:var(--grey-dark);}
+.au-in{width:100%;box-sizing:border-box;min-height:46px;padding:10px 12px;font:inherit;font-size:16px;color:var(--black);background:var(--white);border:1px solid var(--line-strong);border-radius:var(--radius-md);}
+.au-add .au-btn{margin-top:6px;}
