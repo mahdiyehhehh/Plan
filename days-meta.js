@@ -309,5 +309,19 @@ window.DAY_META = {
   183: {file: "days-183-184.js", topic: "Gate 4, part 1: review and unseen tasks at B2",
     titles: ["Words from earlier weeks, by meaning", "Gate 4 task 1: unseen listening at B2 (material from outside the app)", "Gate 4 task 2: unseen reading at B2 (material from outside the app)", "Gate 4 task 3: unseen writing at B2 (a prompt from outside the app)", "Mixed test and dictation: Weeks 16 to 22", "Gate 4, part 1: check your evidence and prepare part 2"]},
   184: {file: "days-183-184.js", topic: "Gate 4, part 2: an unprepared discussion and the plan for Weeks 23 to 26",
-    titles: ["20 phrases: taking part in a discussion", "Listening: a seminar discussion", "Gate 4 speaking: an unprepared 3-minute discussion", "Gate 4 speaking: describe a table or chart", "Write: a discussion summary and an email to a lecturer", "Gate 4: check, record and decide the emphasis of Weeks 23 to 26"]}
+    titles: ["20 phrases: taking part in a discussion", "Listening: a seminar discussion", "Gate 4 speaking: an unprepared 3-minute discussion", "Gate 4 speaking: describe a table or chart", "Write: a discussion summary and an email to a lecturer", "Gate 4: check, record and decide the emphasis of Weeks 23 to 26"]},
+  185: {file: "days-185-191.js", topic: "Skimming and scanning: the main point of a text in one minute",
+    titles: ["20 words: reading and texts", "The rule: skim for the gist, scan for one fact", "Practice: skim or scan?", "Dialogue: twelve pages and 45 minutes", "Read: three short texts", "Say it aloud and write: three main points"]},
+  186: {file: "days-185-191.js", topic: "Detailed reading and inference: what does the text support?",
+    titles: ["20 words: statements and evidence", "The rule: stated, implied or not in the text", "Practice: richtig, falsch or steht nicht im Text?", "Dialogue: steht das im Text?", "Read: Gleitzeit im Pilotversuch", "Say it aloud and write: a justified answer"]},
+  187: {file: "days-185-191.js", topic: "Stance and opinions: who thinks what, and how can you tell?",
+    titles: ["20 words: stance and opinion", "The rule: signals of stance", "Practice: who says what, and how?", "Dialogue: a letter to the editor", "Read: Parkgebühren für Studierende: Streit am Campus", "Say it aloud and write: who says what"]},
+  188: {file: "days-185-191.js", topic: "Business and economics texts: guessing unknown words",
+    titles: ["20 words: business and economy", "The rule: guess a word in five steps", "Practice: split, guess, check", "Dialogue: what does this word mean?", "Read: Eine Bäckerei und die gestiegenen Kosten", "Say it aloud and write: explain an article to a colleague"]},
+  189: {file: "days-185-191.js", topic: "Reading for language: gap tasks",
+    titles: ["20 words and phrases: typical words in gaps", "The rule: choose by grammar first, then by meaning", "Practice: five kinds of gaps", "Dialogue: two students solve a gap text", "Read: Weiterbildung im Beruf (a gap text)", "Say it aloud and write: make your own gap task"]},
+  190: {file: "days-185-191.js", topic: "Week 23 review and Reading evidence set 1: mixed Weeks 20 to 23",
+    titles: ["Words from earlier weeks, by meaning", "Evidence set 1, part A: skim and detail (a text from outside the app)", "Evidence set 1, part B: stance and word guessing (a text from outside the app)", "Evidence set 1, part C: gap task (material from outside the app)", "Mixed test and dictation: Weeks 20 to 23", "Reading evidence set 1: record it and plan Week 24"]},
+  191: {file: "days-185-191.js", topic: "Day 191: speaking and writing: retell a text, reply to it, an academic text",
+    titles: ["20 useful phrases", "Listening: a conversation about an academic text", "Speaking questions", "Retell a text: a recorded, unprepared task", "Write: a reply and an academic summary", "Check and record, and prepare Week 24"]}
 };
