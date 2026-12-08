@@ -3,7 +3,7 @@
        10 flashcards + 1 short listening + 1 sentence to say or write.
    - XP, levels, badges, confetti, "Day X / 240", an EARNED streak freeze (1 per 7 active days),
      five honest skill bars (Wortschatz, Hören, Lesen, Sprechen, Schreiben),
-     weekly mini-review, B1 checkpoint / B2 mock milestones, on-track / behind / ahead estimate.
+     weekly mini-review, gate / decision-day milestones, on-track / behind / ahead estimate.
    - Friendly nudge replaces the guilt nudge. Rest Day stays; rest days keep the streak alive.
    Needs (loaded before): app.js, ext-glossary.js, ext-chunks.js, ext-words.js.
    SAVED DATA: only ADDS state.german.fun (safe defaults). Nothing existing is renamed, changed or deleted.
@@ -161,7 +161,7 @@
     ["say-1","🗣️","First sentence said",c => c.t.said >= 1],["write-10","✍️","10 pieces written",c => c.t.writeN >= 10],
     ["review-1","🧠","First weekly review",c => c.t.weekly >= 1],["lvl-5","⭐","Level 5",c => c.t.level >= 5],["lvl-10","🌟","Level 10",c => c.t.level >= 10],
     ["days-30","📅","30 lesson days",c => c.t.lessonDays >= 30],["days-60","📅","60 lesson days",c => c.t.lessonDays >= 60],["days-120","🎯","120 lesson days",c => c.t.lessonDays >= 120],["days-240","🏆","All 240 days",c => c.t.lessonDays >= 240],
-    ["mock-b1","📝","B1 checkpoint mock",c => c.b1 >= 1],["mock-b2","🎓","B2 mock exam",c => c.b2 >= 1]
+    ["mock-b1","📝","First B1 practice run",c => c.b1 >= 1],["mock-b2","🎓","First B2 practice run",c => c.b2 >= 1]
   ];
   function mockCount(level){ return ((G().mockRuns) || []).filter(r => r && r.level === level).length; }
   let toasts = [];
@@ -355,14 +355,16 @@
   }
 
   /* =============================== milestones =============================== */
+  /* Wording follows CURRICULUM_REDESIGN.md: gates are checks on unseen tasks, Day 240 is a decision day, not an exam day.
+     No exam is chosen or implied. Nothing here records or predicts a result. */
   function milestonesHtml(){
-    const cd = completedDays().n, b1 = mockCount("B1"), b2 = mockCount("B2");
+    const day = curDay(), runs = mockCount("B1") + mockCount("B2");
     const row = (icon, title, sub, state, btn) => `<div class="fn-ms ${state}"><span class="fn-ms-ic">${icon}</span><div class="fn-grow"><b>${title}</b><small>${sub}</small></div>${btn || ""}</div>`;
-    const open = `<button class="fn-btn ghost" data-fn="mock">Open timed mock exam</button>`;
-    const b1State = b1 ? "done" : (cd >= 105 ? "now" : "soon"), b2State = b2 >= 2 ? "done" : (cd >= 205 ? "now" : "soon");
-    return row("🎯", "Goethe B1 checkpoint", b1 ? `${b1} B1 timed mock${b1 > 1 ? "s" : ""} done` : (cd >= 105 ? "Due now (around day 120, month 4): run a B1 timed mock" : `Around day 120 (month 4) — ${Math.max(0, 105 - cd)} lesson days until it opens`), b1State, b1State === "now" ? open : "")
-         + row("🎓", "B2 mock exams", b2 ? `${b2} B2 timed mock${b2 > 1 ? "s" : ""} done (aim for at least 2, in month 8)` : (cd >= 205 ? "Month 8 is here: run B2 timed mocks" : "Month 8 (days 211–240) — real B2 mocks start there"), b2State, b2State === "now" ? open : "")
-         + `<div class="fn-sub">Honest note: mock exams here are self-checked. Reading and listening are scored; speaking and writing are self-rated.</div>`;
+    const open = `<button class="fn-btn ghost" data-fn="mock">Open timed practice</button>`;
+    const g2State = day >= 120 ? "now" : "soon", dState = day >= 213 ? "now" : "soon";
+    return row("🎯", "Gate 2: B1 check (Days 120–121)", day >= 115 ? `Unseen tasks in all four skills. A check, not an exam. Practice runs logged so far: ${runs}.` : `Days 120–121 — you are on Day ${day}. It checks real ability, not completed lessons.`, g2State, day >= 115 ? open : "")
+         + row("🧭", "Day 240: readiness decision", day >= 213 ? "Evidence loops are running. The decision uses your unseen-task evidence, not completed lessons." : "A decision day, not an exam day. Days 241–260 are used only if the evidence says you are not ready yet.", dState, "")
+         + `<div class="fn-sub">Honest note: the exam is not chosen yet. Practice here is self-checked: reading and listening are scored, speaking and writing are self-rated. Nothing here predicts an exam result.</div>`;
   }
 
   /* =============================== Today screen =============================== */
@@ -401,12 +403,13 @@
       const isRest = (G().restDates || []).indexOf(t) >= 0, p = todaysPrompt();
       const nextL = pickItem("listen"), nextR = pickItem("read"), lv = levelOfDay(curDay());
       const left = TOTAL - cd.n, pct = Math.round(cd.n / TOTAL * 100);
+      let months = ""; try{ months = phaseForDay(curDay()).months || ""; }catch(e){}
       const cardsDetail = st.cards.na ? "No cards available yet — tap words in a lesson to build your deck." : `${Math.min(st.cards.done, st.cards.need)} / ${st.cards.need} done · uses your deck (today's lesson words are added if it's empty)`;
       const listenDetail = st.listen ? "Done — nice ears." : (nextL ? `${E(nextL.title)} · ${E(nextL.level)} · play it, answer 3 questions, tap Check Answers` : "You've done every listening text — replay one and tick below.");
       const hdr = tot.xp - tot.cur, span = tot.next - tot.cur;
       sec.innerHTML = `
       <div class="fn-card fn-day">
-        <div class="fn-day-top"><div><div class="fn-eyebrow">${E(lv)} · month ${Math.min(8, Math.ceil(Math.min(TOTAL, curDay()) / 30))}</div><div class="fn-day-n">Day ${Math.min(TOTAL, curDay())} <span>/ ${TOTAL}</span></div></div>
+        <div class="fn-day-top"><div><div class="fn-eyebrow">${E(lv)}${months ? " · " + E(months) : ""}</div><div class="fn-day-n">Day ${Math.min(TOTAL, curDay())} <span>/ ${TOTAL}</span></div></div>
           <div class="fn-day-r"><b>${left}</b> lesson days to go<br><small>${pct}% of the plan done</small></div></div>
         <div class="fn-bar thick"><i style="width:${pct}%"></i></div>
         <div class="fn-xp"><span>⭐ Level ${tot.level}</span><div class="fn-bar"><i style="width:${Math.min(100, hdr / span * 100).toFixed(1)}%"></i></div><span>${tot.xp.toLocaleString("en")} / ${tot.next.toLocaleString("en")} XP</span></div>
