@@ -305,5 +305,9 @@ window.DAY_META = {
   181: {file: "days-181-182.js", topic: "Counter-arguments, concession and being interrupted",
     titles: ["20 phrases: objecting and holding the floor", "The rule: answer an objection in three steps", "Practice: concede, limit, reason", "Dialogue: a seminar discussion with an interruption", "Read: Wie man in einer Diskussion widerspricht", "Say it aloud and write: an answer to an objection"]},
   182: {file: "days-181-182.js", topic: "Describing a graph or statistic: speech and writing",
-    titles: ["20 words: numbers and trends", "The rule: describe, compare, interpret carefully", "Practice: read the numbers", "Dialogue: what stands out?", "Read: Nebenjob im Studium: ein Blick auf die Zahlen", "Say it aloud and write: describe a table"]}
+    titles: ["20 words: numbers and trends", "The rule: describe, compare, interpret carefully", "Practice: read the numbers", "Dialogue: what stands out?", "Read: Nebenjob im Studium: ein Blick auf die Zahlen", "Say it aloud and write: describe a table"]},
+  183: {file: "days-183-184.js", topic: "Gate 4, part 1: review and unseen tasks at B2",
+    titles: ["Words from earlier weeks, by meaning", "Gate 4 task 1: unseen listening at B2 (material from outside the app)", "Gate 4 task 2: unseen reading at B2 (material from outside the app)", "Gate 4 task 3: unseen writing at B2 (a prompt from outside the app)", "Mixed test and dictation: Weeks 16 to 22", "Gate 4, part 1: check your evidence and prepare part 2"]},
+  184: {file: "days-183-184.js", topic: "Gate 4, part 2: an unprepared discussion and the plan for Weeks 23 to 26",
+    titles: ["20 phrases: taking part in a discussion", "Listening: a seminar discussion", "Gate 4 speaking: an unprepared 3-minute discussion", "Gate 4 speaking: describe a table or chart", "Write: a discussion summary and an email to a lecturer", "Gate 4: check, record and decide the emphasis of Weeks 23 to 26"]}
 };
