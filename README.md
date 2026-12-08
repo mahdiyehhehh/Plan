@@ -4,6 +4,16 @@ A clean, black/white/red version of your "7 Days Plan" PDF, turned into a websit
 
 No build step, no backend, no database — it's plain HTML/CSS/JS. Everything you type is saved in your browser (`localStorage`) so it's still there next time you open the site on the same device/browser. Use the **Save backup** button anytime to download a `.json` copy of everything, and **Restore backup** to load it again (or move it to another device/browser).
 
+## Plan of record (read this first)
+
+The plan of record for Days 37 to 240 is `CURRICULUM_REDESIGN.md`. This README describes the code. Where the code still says something different, it is listed under "Still to do".
+
+- **Levels (indicative windows, decided by gates, not by the calendar):** A1 Days 1 to 30; A2 to A2+ Days 31 to 79; B1 Days 80 to 121; B2 Days 122 to 184; B2 by skill Days 185 to 212; evidence loops and decision Days 213 to 240.
+- **Day 240 is a readiness decision day, not an exam day.** It is the earliest day for the decision.
+- **Days 241 to 260 are an extension, used only if the evidence says the learner is not ready.** Day 260 is the latest decision day. There is no buffer to Day 270.
+- **The exam is not chosen.** It must be an exam accepted for the learner's purpose (the learner says it must be one accepted by the German embassy in Tehran; this has not been checked here). Nothing in the site or the plan picks one. Exam-format days (221 to 224) wait for the learner's choice.
+- **Nothing here promises a visa, a job or an exam result.** The site tracks practice and evidence only.
+
 ## Files
 
 ```
@@ -23,7 +33,7 @@ tools/audit-vocab.js  → read-only check: which words appear in tests before th
 ```
 
 Script order in `index.html` matters. Each extension needs the ones before it:
-`app.js`, `ext-standard.js`, `ext-glossary.js`, `ext-glossary2.js`, `ext-chunks.js`, `ext-words.js`, `ext-fun.js`, `ext-resources.js`, `ext-content.js`, `ext-kind.js`.
+`app.js`, `ext-standard.js`, `ext-glossary.js`, `ext-glossary2.js`, `ext-chunks.js`, `ext-words.js`, `ext-fun.js`, `ext-resources.js`, `ext-content.js`, `ext-kind.js`. Later scripts (`ext-plan.js`, `mastery-core.js`, `ext-mastery.js`, `ext-speak.js`) load after them.
 
 New features are added as extra scripts that load after `app.js` and only change what is displayed. They never delete or rename your saved data.
 
@@ -47,17 +57,17 @@ All progress is stored under the localStorage key `sevenDayPlan.v1`. The first t
 
 ## B2 upgrade — Step 1: standard everyday German
 
-Goal: speak comfortably with family and reach CEFR B2 by day 240, in the German spoken across central and northern Germany (Moin, Tschüss, Mahlzeit, Schönen Feierabend) — not exam-stiff, not slang.
+Goal: speak comfortably with family and reach independent B2 (readiness is decided on Day 240 at the earliest, by evidence), in the German spoken across central and northern Germany (Moin, Tschüss, Mahlzeit, Schönen Feierabend) — not exam-stiff, not slang.
 
 - **Phrase of the Day** now shows 30 standard everyday phrases (Moin, Tschüss, Alles klar, Genau, Ach so, Ich hätte gern …, Zusammen oder getrennt?, Stimmt so, Schönen Feierabend, Mahlzeit, Wie bitte? …), each with a more formal variant, an English meaning and a note on where it is used. The old slang list (Digga, Alter, Bock, krass …) is gone.
 - **Lesson sentences cleaned in memory only.** Slang and sloppy spellings in the "everyday" sentences (n bisschen, nen, ne, Bock, krass, mega, zock, chill, check's, sorry …) are replaced with standard German when the page loads. The cleaner runs once per lesson object and does not touch saved data.
 - **Clearer labels.** The two sentence boxes are now "Standard German (written / formal)" and "Everyday spoken German".
-- **B2 wording** in the hero (title, subtitle, goal, ring "0/240") and a neutral "Tests" tab label.
+- **Neutral wording** in the hero (title "German Path to B2", subtitle, goal, ring "0/240") and a neutral "Tests" tab label.
 - **Backup copy** of your saved data (see above).
 
 ### How to test Step 1
 
-1. Open the site, then the **A1 → B2** tab. The hero should say **Goethe B2 Path** and the ring should show your completed days out of **240**. Your completed days, streak and notes must look exactly as before.
+1. Open the site, then the **A1 → B2** tab. The hero should say **German Path to B2** and the ring should show your completed days out of **240**. Your completed days, streak and notes must look exactly as before.
 2. The phrase card should show something like "Moin!" with a "More formal" line, a meaning and a note. Change days in the day picker: the phrase changes and none of them is slang.
 3. Open any lesson: the two boxes should be labelled **Standard German (written / formal)** and **Everyday spoken German**. Check a few days for leftovers like "n bisschen", "nen", "Bock", "krass".
 4. In the browser console, run `Object.keys(localStorage)`: you should see `sevenDayPlan.v1` and `sevenDayPlan.v1.backup-before-boost`.
@@ -97,7 +107,7 @@ File: `ext-fun.js`. It adds a **Today** tab as the first tab of the A1 → B2 ar
 - **Streak with an earned freeze:** every 7th active day in a row earns one freeze, which quietly covers one missed day. Rest Days add nothing but never break the streak.
 - **Five skill bars:** Wortschatz, Hören, Lesen, Sprechen, Schreiben. Speaking and writing are self-rated.
 - **Weekly mini-review:** 6 multiple-choice questions on words you collected recently (+40 XP).
-- **Milestones:** B1 checkpoint around day 120, B2 mock exams in month 8.
+- **Milestones:** currently the old wording "B1 checkpoint around day 120, B2 mock exams in month 8". This is out of date; see "Still to do".
 - **Pace estimate** (on track / behind / ahead) and a **floating quest bar** while you are in another tab mid-quest.
 - **Friendly nudge** replaces the old guilt nudge on the daily popup.
 
@@ -148,7 +158,7 @@ Files: `ext-content.js` and `ext-glossary2.js`.
 
 ## B2 upgrade — Step 4: study blocks, kinder wording, clearer Today screen
 
-File: `ext-kind.js` (loaded last).
+File: `ext-kind.js` (loaded last of that group).
 
 - **Study blocks:** 6 blocks of 30 minutes make 3 hours a day. Do them at any time of day, in any order. Each block can be ticked and unticked, adds 30 minutes to "Time studied today" and counts as an active day for the streak. A block you skip never takes anything away.
 - **Kinder wording:** "Behind" becomes "Catching up", "Slightly behind" becomes "Nearly there", the "N behind" line is gone, the skill bars no longer show a where-you-should-be marker, and the words line no longer shows a target you "need" to hit.
@@ -215,4 +225,16 @@ File: `ext-kind.js` (the "Step 5b" block at the very bottom). Display only: it c
 
 ## Still to do
 
+**Wording that still contradicts the plan of record (item 4 of the curriculum list; `index.html` is already fixed):**
+
+- `app.js`: `PHASES` still has "B2 — Exam Prep & Mock Tests" for Days 211 to 240 and a "Buffer & Review" phase to Day 270; two comments claim Days 1 to 240 are "fully written"; some lesson and test text still names Goethe or telc formats.
+- `ext-fun.js`: the milestones text ("B2 mock exams in month 8") and the badges for B1 and B2 mocks.
+- Level windows in `PHASES` do not match the plan of record above.
+
+**Other open items:**
+
+- Week 28 (Days 220 to 226) is not written. Days 221 to 224 wait for the learner's exam choice. Nothing is chosen.
+- A way to record attempts, and new Speaking Lab scenes (doctor, Bürgeramt, interview, customer call, supervisor instructions).
+- Real unseen listening and reading material for the gates and evidence sets.
+- Day 240 decision on the extension; Days 241 to 260 are built only if the evidence says so.
 - Open the remaining links in `ext-resources.js` live and replace any address that no longer works. Checked on 2026-11-19: the three accounting links (Studyflix, Buchführung einfach erklärt, Bibi Bilanzierung), Goethe "Erste Wege", Forvo and dict.cc. Not opened yet: the Nicos Weg A1 address, the Easy German and Goethe "Deutsch üben" addresses, and all front-page links.
