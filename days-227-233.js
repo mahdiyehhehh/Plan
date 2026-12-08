@@ -90,9 +90,12 @@ B("The rule: how to learn and use an idiom", "Goal: learn an idiom as a fixed bl
 B("Practice: fill the gap with the right idiom", "Goal: choose the idiom that fits each invented situation. Write first, then check. 5 points.", [
  Q("Which idiom fits?", ["1. Du hast noch nie mit Kunden telefoniert, aber heute musst du es zum ersten Mal tun. (___)","2. Der Chef sagt genau, was alle gedacht haben, aber niemand ausgesprochen hat. (___)","3. Der Drucker funktioniert nicht, der Kunde wartet, und du bleibst trotzdem ruhig. (___)","4. Du solltest die Steuererklärung schon letzte Woche machen, aber du hast es immer wieder verschoben. (___)","5. Vor dem wichtigen Gespräch bereitest du dich besonders gründlich vor. (___)"], "1. ins kalte Wasser springen · 2. den Nagel auf den Kopf treffen · 3. die Nerven behalten · 4. etwas auf die lange Bank schieben · 5. sich ins Zeug legen"),
  P("Choose one idiom and make your own sentence about a real or invented situation at work or university.")]),
-B("Recap: your target 3", "Goal: write your target 3 as a checkable sentence, then check it on two new tasks.", [
+B("Recap and task 1 of 2: target 3", "Goal: write your target 3 as a checkable sentence, then check it on a first new task.", [
  WR("Write: my target 3, restated", "Write your target 3 in one checkable sentence, as on Days 227 and 228 for targets 1 and 2.", ["Mein Ziel 3: ..."]),
- P("<b>Material for the check.</b> Ask a helper for two new tasks in the skill where target 3 appears, in two different contexts, as on Days 227 and 228. Use your target form at least three times in each."),
+ P("<b>Material for task 1.</b> Ask a helper for a new task in the skill where target 3 appears. It must not be a task you have used before. Use your target form at least three times."),
+ LI("Procedure", ["1. Do the task with no extra support.","2. Mark every place the target form should appear.","3. Check each one: right, self-corrected, or wrong.","4. Write the count."])]),
+B("Task 2 of 2 and check: is target 3 met?", "Goal: do a second new task in a different context, then decide honestly.", [
+ P("<b>Material for task 2.</b> Ask a helper for a second new task in a different situation than task 1, as on Days 227 and 228. Use your target form at least three times. Do it the same way as task 1."),
  T(["Task","Right","Self-corrected","Wrong"], [["Task 1","","",""],["Task 2","","",""]], []),
  K("Met: no outright wrong use across both tasks. Not yet met: at least one wrong use; target 3 stays open.")]),
 B("Record and write", "Goal: bring together the status of all three targets and plan for Evidence set 2.", [
@@ -124,7 +127,7 @@ B("A second listening task: everyday speech (material from outside the app)", "G
 B("Record and compare with the diagnostic", "Goal: put the four results in one table and compare them with Day 213, without drawing a final conclusion yet.", [
  T(["Part","Questions","Correct","Compare with Day 213"], [["Reading: detail text","","",""],["Reading: second genre","","",""],["Listening: talk or discussion","","",""],["Listening: everyday speech","","",""]], []),
  K("A rise, a fall or no change are all useful information. One set of unseen tasks, three weeks apart, is a small amount of evidence; Evidence set 3 on Day 235 adds a third point before any decision on Day 240."),
- WR("Write: what changed since Day 213", "Write 40 to 60 words in German: which part improved, which stayed the same, and what you still find hardest in reading and listening.", ["Im Vergleich zum 13. Februar ...","Verbessert hat sich ...","Gleich geblieben ist ...","Am schwersten finde ich noch ..."])])
+ WR("Write: what changed since Day 213", "Write 40 to 60 words in German: which part improved, which stayed the same, and what you still find hardest in reading and listening.", ["Im Vergleich zu Tag 213 ...","Verbessert hat sich ...","Gleich geblieben ist ...","Am schwersten finde ich noch ..."])])
 ]};
 
 /* ================= DAY 231 ================= */
@@ -150,14 +153,14 @@ B("Revise one text once", "Goal: improve prompt B with one round, as on Day 202.
 B("Record and compare with the diagnostic", "Goal: put today's results beside Day 214's and compare, without a final conclusion yet.", [
  T(["Text","Words","My score","Reader's score","Compare with Day 214"], [["A: formal message","","","",""],["B: opinion text","","","",""]], []),
  K("Note especially whether target forms from Days 216 and 227 to 229 now appear correctly, which is the clearest sign of real change."),
- WR("Write: what changed since Day 214", "Write 40 to 60 words in German: which part of your writing improved, which stayed the same, and what you will watch for in Evidence set 3.", ["Im Vergleich zum 14. Februar ...","Besser geworden ist ...","Gleich geblieben ist ...","In der nächsten Prüfung achte ich besonders auf ..."])])
+ WR("Write: what changed since Day 214", "Write 40 to 60 words in German: which part of your writing improved, which stayed the same, and what you will watch for in Evidence set 3.", ["Im Vergleich zu Tag 214 ...","Besser geworden ist ...","Gleich geblieben ist ...","In der nächsten Prüfung achte ich besonders auf ..."])])
 ]};
 
 /* ================= DAY 232 ================= */
 D[232] = {title: "Evidence set 2, part 3: unseen speaking", level: "Level B2",
 intro: "Today is a review day that also completes Evidence set 2: a short mixed retrieval warm-up, then the same three unprepared, recorded speaking tasks as Day 215, with new material. The page gives the procedure and records no result.",
 blocks: [
-B("Words from earlier weeks, by meaning", "Goal: read the meaning, say the German aloud, then check. About 40 percent from Week 29, 30 percent from Week 28's topics as covered so far, 30 percent earlier.", [
+B("Words from earlier weeks, by meaning", "Goal: read the meaning, say the German aloud, then check. About 40 percent from Week 29, 30 percent from Weeks 25 to 27, 30 percent earlier.", [
  LI("Say the German word (20 meanings)", ["1. fluency","2. to speak fluently","3. pronunciation","4. to speak understandably","5. confident, self-assured","6. confidence, self-assurance","7. to hesitate","8. hesitation","9. conversation partner","10. reaction time","11. evaluation, rating","12. to evaluate, to rate","13. impression","14. to make an impression","15. convincing","16. persuasive power","17. appropriate, suitable","18. appropriateness","19. tone of voice","20. word choice"]),
  K("<b>Answers:</b> 1. die Flüssigkeit · 2. flüssig sprechen · 3. die Aussprache · 4. verständlich sprechen · 5. selbstsicher · 6. die Selbstsicherheit · 7. zögern · 8. das Zögern · 9. der Gesprächspartner · 10. die Reaktionszeit · 11. die Bewertung · 12. bewerten · 13. der Eindruck · 14. einen Eindruck machen · 15. überzeugend · 16. die Überzeugungskraft · 17. angemessen · 18. die Angemessenheit · 19. der Tonfall · 20. die Wortwahl")]),
 B("Evidence set 2, task A: an unprepared talk (topic from outside the app)", "Goal: give one unprepared three-minute talk and record it, under the same conditions as Day 215. Not scored by the app.", [
