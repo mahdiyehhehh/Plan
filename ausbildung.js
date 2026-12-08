@@ -20,12 +20,14 @@
    German accounting video. It is only a suggestion: watch it, or skip it. The count is by DAY NUMBER,
    not the calendar. Watched and skipped both start the next gap. No video links are stored:
    the card only gives a search word and a YouTube search link. Free, nothing to install.
-   Step 6 done (part 1 of the redesign): the screen now shows, by default, only the day number,
-   the four Every Day tick boxes and the Next day / Back buttons. Everything else (video, saving,
-   error log, monthly steps, settings) is tucked under one "More for today" fold, closed by default.
-   Nothing was removed or reset; it is the same HTML, just inside a <details>. Later steps will split
-   this fold so the due video/saving/review cards show automatically and only the monthly steps and
-   settings stay folded. Next step: ask the learner which part of that to do next. */
+   Step 6 done (part 1 of the redesign): the screen shows, by default, only the day number,
+   the four Every Day tick boxes and the Next day / Back buttons. Everything else was tucked
+   under one "More for today" fold, closed by default. Nothing was removed or reset.
+   Step 7 done (part 2 of the redesign): the fold is split. Cards that are DUE today show by
+   themselves under the Next day button: the video idea, the saving suggestion (from the 1st of a
+   Persian month) and the error reviews that are due (only when at least one is due). Only these stay
+   folded under "More": add a mistake, monthly steps, settings. Same data, same keys, nothing removed.
+   Next step: ask the learner which part of the redesign to do next (look: rounded cards, more space). */
 (function(){
   "use strict";
   var MIRROR = "sevenDayPlan.ausbildung.mirror";
@@ -297,8 +299,10 @@
     return due;
   }
 
-  function errorHtml(a){
+  /* Step 7: due reviews show by themselves on the today screen, only when at least one is due. */
+  function reviewCard(a){
     var due = dueReviews(a);
+    if(!due.length) return "";
     var items = due.map(function(r){
       var late = a.day - (r.e.day + r.k);
       return '<li><label class="au-item">'+
@@ -310,8 +314,16 @@
     return '<hr class="au-sep">'+
       '<p class="au-eyebrow">Error log</p>'+
       '<h2 class="au-mh">Review today</h2>'+
-      '<p class="au-sub">'+(due.length ? due.length+' to review.' : 'Nothing to review today.')+' '+a.errors.length+' in your log. Each mistake comes back after 1, 2, 4, 8, 16 and 30 days.</p>'+
-      (items ? '<ul class="au-list">'+items+'</ul>' : '')+
+      '<p class="au-sub">'+due.length+' to review. Each mistake comes back after 1, 2, 4, 8, 16 and 30 days.</p>'+
+      '<ul class="au-list">'+items+'</ul>';
+  }
+
+  /* Folded part of the error log: add a mistake. */
+  function errorHtml(a){
+    return '<hr class="au-sep">'+
+      '<p class="au-eyebrow">Error log</p>'+
+      '<h2 class="au-mh">Add a mistake</h2>'+
+      '<p class="au-sub">'+a.errors.length+' in your log. Each mistake comes back after 1, 2, 4, 8, 16 and 30 days.</p>'+
       '<div class="au-add">'+
         '<label class="au-lbl" for="auWrong">The mistake (what I wrote or said)</label>'+
         '<input class="au-in" id="auWrong" type="text" maxlength="200" autocomplete="off">'+
@@ -359,7 +371,7 @@
         '<input type="checkbox" data-au="'+i.id+'"'+(on?' checked':'')+'>'+
         '<span><span class="au-t">'+i.t+'</span><span class="au-d">'+i.d+'</span></span></label></li>';
     }).join("");
-    /* keep half-typed text and open "Show" boxes across a re-render */
+    /* keep half-typed text, open "Show" boxes and the open/closed fold across a re-render */
     var w = $("auWrong"), r = $("auRight");
     var wv = w ? w.value : "", rv = r ? r.value : "";
     var openIdx = [];
@@ -378,9 +390,10 @@
         '<button class="au-btn" data-au-act="next">Next day \u2192</button>'+
         (a.day>1 ? '<button class="au-btn ghost" data-au-act="back">Back one day (fix a mistaken tap)</button>' : '')+
       '</div><p class="au-msg" id="auMsg"></p>'+
-      '<details class="au-fold" id="auFold"><summary>More for today (video, saving, error log, monthly steps, settings)</summary>'+
       videoCard(a)+
       savingCard(a)+
+      reviewCard(a)+
+      '<details class="au-fold" id="auFold"><summary>More (add a mistake, monthly steps, settings)</summary>'+
       errorHtml(a)+
       monthHtml(a)+
       savingSettings(a)+
