@@ -351,5 +351,19 @@ window.DAY_META = {
   204: {file: "days-199-205.js", topic: "Week 25 review and Writing evidence set 1: mixed Weeks 22 to 25",
     titles: ["Words from earlier weeks, by meaning", "Evidence set 1, prompt A: a formal message (from outside the app)", "Evidence set 1, prompt B: an opinion text (from outside the app)", "Rubric and outside reader", "Mixed test and dictation: Weeks 22 to 25", "Writing evidence set 1: record it and plan Week 26"]},
   205: {file: "days-199-205.js", topic: "Day 205: speaking and writing: explain your own text, respond to feedback, an email to the university",
-    titles: ["20 useful phrases", "Listening: a talk about a text", "Speaking questions", "Explain your own text: a recorded task", "Write: an email to the university", "Check and record, and prepare Week 26"]}
+    titles: ["20 useful phrases", "Listening: a talk about a text", "Speaking questions", "Explain your own text: a recorded task", "Write: an email to the university", "Check and record, and prepare Week 26"]},
+  206: {file: "days-206-212.js", topic: "Monologue: a structured three-minute talk",
+    titles: ["20 words: the structure of a talk", "The rule: four parts and the language of signposts", "Practice: build a talk from a topic", "Dialogue: I have nothing to say", "Read: a model talk", "Say it aloud and write: notes for a three-minute talk"]},
+  207: {file: "days-206-212.js", topic: "Discussion: exchanging opinions with turn-taking",
+    titles: ["20 words: discussing", "The rule: the moves of a discussion", "Practice: which move? build the reaction", "Dialogue: a small group discussion", "Read: a seminar discussion", "Say it aloud and write: a forum reply"]},
+  208: {file: "days-206-212.js", topic: "Problem solving and negotiating: agreeing a plan with concessions",
+    titles: ["20 words: negotiating", "The rule: six steps of a negotiation", "Practice: concede with a condition", "Dialogue: Thursday afternoon", "Read: a negotiation in two emails", "Say it aloud and write: confirm an agreement"]},
+  209: {file: "days-206-212.js", topic: "Describing and comparing visuals: pictures and charts",
+    titles: ["20 words: pictures, charts and comparing", "The rule: four steps and careful interpretation", "Practice: describe and compare", "Dialogue: what stands out?", "Read: two pictures in words, and a comparison", "Say it aloud and write: describe a table"]},
+  210: {file: "days-206-212.js", topic: "Presenting a professional topic: a process in three minutes and the questions after it",
+    titles: ["20 words: describing a process", "The rule: structure of a process talk, and how to answer questions", "Practice: passive sentences and answers to questions", "Dialogue: questions after the presentation", "Read: a handout (invented)", "Say it aloud and write: your process talk"]},
+  211: {file: "days-206-212.js", topic: "Week 26 review and Speaking evidence set 1: mixed Weeks 23 to 26",
+    titles: ["Words from earlier weeks, by meaning", "Evidence set 1, part A: an unprepared talk (topic from outside the app)", "Evidence set 1, part B: a discussion and a negotiation (a partner from outside the app)", "Evidence set 1, part C: describing visuals and answering questions (material from outside the app)", "Mixed test and dictation: Weeks 23 to 26", "Speaking evidence set 1: rubric, record it and plan Week 27"]},
+  212: {file: "days-206-212.js", topic: "Day 212: speaking and writing: a free conversation, a message to a partner, the language tandem",
+    titles: ["20 useful phrases", "Listening: a talk with a language tutor", "Speaking questions", "A free conversation: a recorded task", "Write: a message to a partner and an email to the university", "Check and record, and prepare Week 27"]}
 };
