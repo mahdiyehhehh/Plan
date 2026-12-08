@@ -20,7 +20,12 @@
    German accounting video. It is only a suggestion: watch it, or skip it. The count is by DAY NUMBER,
    not the calendar. Watched and skipped both start the next gap. No video links are stored:
    the card only gives a search word and a YouTube search link. Free, nothing to install.
-   Next step: ask the learner. */
+   Step 6 done (part 1 of the redesign): the screen now shows, by default, only the day number,
+   the four Every Day tick boxes and the Next day / Back buttons. Everything else (video, saving,
+   error log, monthly steps, settings) is tucked under one "More for today" fold, closed by default.
+   Nothing was removed or reset; it is the same HTML, just inside a <details>. Later steps will split
+   this fold so the due video/saving/review cards show automatically and only the monthly steps and
+   settings stay folded. Next step: ask the learner which part of that to do next. */
 (function(){
   "use strict";
   var MIRROR = "sevenDayPlan.ausbildung.mirror";
@@ -373,12 +378,14 @@
         '<button class="au-btn" data-au-act="next">Next day \u2192</button>'+
         (a.day>1 ? '<button class="au-btn ghost" data-au-act="back">Back one day (fix a mistaken tap)</button>' : '')+
       '</div><p class="au-msg" id="auMsg"></p>'+
+      '<details class="au-fold" id="auFold"><summary>More for today (video, saving, error log, monthly steps, settings)</summary>'+
       videoCard(a)+
       savingCard(a)+
       errorHtml(a)+
       monthHtml(a)+
       savingSettings(a)+
-      videoSettings(a);
+      videoSettings(a)+
+      '</details>';
     var w2 = $("auWrong"), r2 = $("auRight");
     if(w2) w2.value = wv;
     if(r2) r2.value = rv;
