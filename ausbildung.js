@@ -1,4 +1,4 @@
-/* Ausbildung tab: today screen, Every Day tick boxes, manual day number, monthly steps, error log.
+/* Ausbildung tab: today screen, Every Day tick boxes, manual day number, monthly steps, error log, saving suggestion.
    Data lives in state.ausbildung inside the app's own key "sevenDayPlan.v1".
    Uses the global `state` and saveData() from app.js. Never resets saved data.
    Safety copy: state.ausbildung is also mirrored to its own key, because
@@ -7,12 +7,22 @@
    Step 1 done: today screen. Step 2 done: monthly steps (from the PDF plan v2).
    Step 3 done: error log. state.ausbildung.errors = [{id, day, wrong, right, done:{1:true,...}}].
    Reviews come back by DAY NUMBER (not calendar date): day + 1, 2, 4, 8, 16, 30.
-   Errors are never deleted. Next steps (one per reply): $10 saving suggestion, video setting. */
+   Errors are never deleted.
+   Step 4 done: saving suggestion. state.ausbildung.saving = {amount, since, done:{"1405-10":{s,amt}}}.
+   On the 1st of each Persian month (real Persian calendar, separate from the day number)
+   a card suggests the amount (default 10, US dollars). Only a suggestion: the amount can be
+   changed, any month can be skipped. No other default. No financial advice, no guarantees.
+   The first card appears on the first Persian 1st after the app first ran this code.
+   Persian dates use Intl "en-US-u-ca-persian-nu-latn" (not yet tested in a browser);
+   if the browser cannot do it, the saving part switches itself off.
+   Next step: video setting. */
 (function(){
   "use strict";
   var MIRROR = "sevenDayPlan.ausbildung.mirror";
   var START_DAY = 37; /* Day 37 on 8 Dec 2026, as stated by the learner */
   var INTERVALS = [1,2,4,8,16,30];
+  var DEFAULT_AMOUNT = 10;
+  var PMONTHS = ["Farvardin","Ordibehesht","Khordad","Tir","Mordad","Shahrivar","Mehr","Aban","Azar","Dey","Bahman","Esfand"];
   var ITEMS = [
     {id:"german",    t:"German study",      d:"60\u201390 min. A short day beats a skipped day."},
     {id:"speaking",  t:"Speak out loud",    d:"10 min. Full sentences, correct der/die/das."},
@@ -88,6 +98,30 @@
   function msg(t){ var m=$("auMsg"); if(m) m.textContent = t || ""; }
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
+  /* Persian (Solar Hijri) date of a JS Date, or null if the browser cannot do it. */
+  function pinfo(dt){
+    try{
+      var parts = new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn",{year:"numeric",month:"numeric",day:"numeric"}).formatToParts(dt);
+      var y=0, m=0, d=0;
+      parts.forEach(function(p){
+        if(p.type==="year") y = parseInt(p.value,10);
+        else if(p.type==="month") m = parseInt(p.value,10);
+        else if(p.type==="day") d = parseInt(p.value,10);
+      });
+      if(!(y>=1300 && y<=1700 && m>=1 && m<=12 && d>=1 && d<=31)) return null;
+      return {y:y, m:m, d:d, key:y+"-"+(m<10?"0":"")+m, label:d+" "+PMONTHS[m-1]+" "+y};
+    }catch(e){ return null; }
+  }
+  function nextFirst(){
+    var n = new Date();
+    for(var i=1;i<=32;i++){
+      var t = new Date(n.getFullYear(), n.getMonth(), n.getDate()+i, 12);
+      var p = pinfo(t);
+      if(p && p.d===1) return {p:p, t:t};
+    }
+    return null;
+  }
+
   function save(){
     try{
       saveData();
@@ -112,6 +146,18 @@
     if(!a.checks || typeof a.checks !== "object"){ a.checks = {}; changed = true; }
     if(!a.steps || typeof a.steps !== "object"){ a.steps = {}; changed = true; }
     if(!Array.isArray(a.errors)){ a.errors = []; changed = true; }
+    if(!a.saving || typeof a.saving !== "object"){
+      /* since = Persian month in which this code first ran. If that is the 1st, count it as the month before,
+         so a card on the very first day is not skipped. */
+      var p0 = pinfo(new Date());
+      var pSince = (p0 && p0.d===1) ? pinfo(new Date(Date.now()-86400000)) : p0;
+      a.saving = {amount: DEFAULT_AMOUNT, since: pSince ? pSince.key : "", done: {}};
+      changed = true;
+    }
+    var sv = a.saving;
+    if(typeof sv.amount !== "number" || !(sv.amount > 0)){ sv.amount = DEFAULT_AMOUNT; changed = true; }
+    if(typeof sv.since !== "string"){ sv.since = ""; changed = true; }
+    if(!sv.done || typeof sv.done !== "object"){ sv.done = {}; changed = true; }
     if(changed) save();
     return a;
   }
@@ -121,6 +167,45 @@
     var k = d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2);
     for(var i=0;i<BLOCKS.length;i++){ if(k>=BLOCKS[i].from && k<=BLOCKS[i].to) return i; }
     return k < BLOCKS[0].from ? 0 : BLOCKS.length-1;
+  }
+
+  /* Saving suggestion card: shown from the 1st of a Persian month on, for that month only. */
+  function savingCard(a){
+    var p = pinfo(new Date());
+    var sv = a.saving;
+    if(!p || !sv.since || p.key <= sv.since) return "";
+    var rec = sv.done[p.key] || {s:"open"};
+    var amt = esc(sv.amount);
+    var body;
+    if(rec.s === "saved" || rec.s === "skipped"){
+      body = '<p class="au-note">Marked: '+(rec.s==="saved" ? 'saved $'+esc(rec.amt!==undefined?rec.amt:sv.amount) : 'skipped this month')+'. No pressure either way.</p>'+
+        '<div class="au-actions"><button class="au-btn ghost" data-au-act="svundo">Change my answer</button></div>';
+    }else{
+      body = '<div class="au-actions">'+
+        '<button class="au-btn" data-au-act="svsaved">I saved $'+amt+'</button>'+
+        '<button class="au-btn ghost" data-au-act="svskip">Skip this month</button></div>';
+    }
+    return '<hr class="au-sep">'+
+      '<p class="au-eyebrow">Saving \u00b7 '+esc(p.label)+'</p>'+
+      '<h2 class="au-mh">Suggestion: $'+amt+' this month</h2>'+
+      '<p class="au-sub">Only a suggestion. Keep enough for food first. This is not financial advice and nothing is guaranteed.</p>'+
+      body;
+  }
+
+  /* Saving settings: the amount can be changed here. Always shown at the end. */
+  function savingSettings(a){
+    var p = pinfo(new Date());
+    var head = '<hr class="au-sep"><p class="au-eyebrow">Saving suggestion</p>';
+    if(!p){
+      return head+'<p class="au-sub">This browser cannot show the Persian calendar, so the saving suggestion is off.</p>';
+    }
+    var nx = nextFirst();
+    var nxt = nx ? ' Next suggestion: '+esc(nx.p.label)+' ('+nx.t.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+').' : '';
+    return head+
+      '<p class="au-sub">On the 1st of each Persian month you get a suggestion. You can change the amount, and skip any month. Keep enough for food first.</p>'+
+      '<div class="au-add"><label class="au-lbl" for="auAmt">Suggested amount per month (US dollars)</label>'+
+      '<input class="au-in" id="auAmt" type="number" inputmode="decimal" min="1" step="1" value="'+esc(a.saving.amount)+'" data-au-amt="1"></div>'+
+      '<p class="au-note">Persian date today: '+esc(p.label)+'.'+nxt+' This date is separate from your day number.</p>';
   }
 
   /* Error log: one review task per error at a time (the next interval not yet done). */
@@ -218,13 +303,25 @@
         '<button class="au-btn" data-au-act="next">Next day \u2192</button>'+
         (a.day>1 ? '<button class="au-btn ghost" data-au-act="back">Back one day (fix a mistaken tap)</button>' : '')+
       '</div><p class="au-msg" id="auMsg"></p>'+
+      savingCard(a)+
       errorHtml(a)+
-      monthHtml(a);
+      monthHtml(a)+
+      savingSettings(a);
     var w2 = $("auWrong"), r2 = $("auRight");
     if(w2) w2.value = wv;
     if(r2) r2.value = rv;
     var nd = host.querySelectorAll("details");
     for(var z=0;z<openIdx.length;z++){ if(nd[openIdx[z]]) nd[openIdx[z]].open = true; }
+  }
+
+  function markSaving(state2){
+    var a = ensure();
+    var p = pinfo(new Date());
+    if(!p) return;
+    if(state2 === "open") a.saving.done[p.key] = {s:"open"};
+    else a.saving.done[p.key] = {s:state2, amt:a.saving.amount};
+    save();
+    render();
   }
 
   function init(){
@@ -262,6 +359,13 @@
         }
         save();
         render();
+        return;
+      }
+      var am = e.target.closest("input[data-au-amt]");
+      if(am){
+        var v = parseFloat(am.value);
+        if(isFinite(v) && v > 0 && v <= 1000000){ a.saving.amount = Math.round(v*100)/100; save(); }
+        render();
       }
     });
     host.addEventListener("click", function(e){
@@ -278,6 +382,9 @@
         i += (act === "mnext") ? 1 : -1;
         viewIdx = Math.max(0, Math.min(BLOCKS.length-1, i));
         render();
+      }else if(act === "svsaved"){ markSaving("saved");
+      }else if(act === "svskip"){ markSaving("skipped");
+      }else if(act === "svundo"){ markSaving("open");
       }else if(act === "adderr"){
         var wi = $("auWrong"), ri = $("auRight");
         var wr = wi ? wi.value.trim() : "", rt = ri ? ri.value.trim() : "";
