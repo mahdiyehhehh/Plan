@@ -1,0 +1,30 @@
+/* German page top part: more organized. Uses only the existing CSS variables from style.css (no new colours).
+   Changes layout only. No data, no keys, no app.js. */
+#germanView .g-hero{margin-bottom:var(--g-space-5);}
+#germanView .g-subtitle{margin-bottom:var(--g-space-3);}
+
+/* Goal: one short line, the long explanation folded under "Details" */
+#germanView .g-goal-row{margin-bottom:var(--g-space-3);}
+.g-goal-body{flex:1;min-width:0;}
+.g-goal-more{margin-top:4px;}
+.g-goal-more summary{list-style:none;cursor:pointer;font-family:var(--font);font-size:12.5px;font-weight:650;color:var(--g-crimson);padding:6px 0;}
+.g-goal-more summary::-webkit-details-marker{display:none;}
+.g-goal-more summary::before{content:"\25B8  ";}
+.g-goal-more[open] summary::before{content:"\25BE  ";}
+.g-goal-full{margin:2px 0 0;}
+
+/* Rest days: its own rounded card, two equal buttons side by side, quiet note below */
+#germanView .g-rest-row{
+  margin-top:0;padding:var(--g-space-3);
+  background:var(--g-surface);border:1px solid var(--g-hairline);
+  border-radius:var(--g-radius-md);box-shadow:var(--g-shadow-soft);
+}
+#germanView .g-rest-toggle-group{display:grid;grid-template-columns:1fr 1fr;gap:var(--g-space-2);}
+#germanView .g-rest-btn{min-height:44px;font-size:12.5px;text-align:center;}
+#germanView .g-rest-note{margin:var(--g-space-3) 0 0;font-style:normal;font-size:12px;line-height:1.55;color:var(--g-ink-faint);}
+@media (max-width:360px){
+  #germanView .g-rest-toggle-group{grid-template-columns:1fr;}
+}
+
+/* Everyday German card: clear gap above it */
+#germanView .slang-card{margin-top:var(--g-space-2);}
