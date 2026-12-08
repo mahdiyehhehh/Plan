@@ -31,3 +31,5 @@
 .au-lbl{font-size:12px;font-weight:700;color:var(--grey-dark);}
 .au-in{width:100%;box-sizing:border-box;min-height:46px;padding:10px 12px;font:inherit;font-size:16px;color:var(--black);background:var(--white);border:1px solid var(--line-strong);border-radius:var(--radius-md);}
 .au-add .au-btn{margin-top:6px;}
+/* Step 5: video link uses the red accent, not the browser's default blue */
+.au-note a{color:var(--red);font-weight:700;}
