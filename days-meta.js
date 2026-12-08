@@ -365,5 +365,19 @@ window.DAY_META = {
   211: {file: "days-206-212.js", topic: "Week 26 review and Speaking evidence set 1: mixed Weeks 23 to 26",
     titles: ["Words from earlier weeks, by meaning", "Evidence set 1, part A: an unprepared talk (topic from outside the app)", "Evidence set 1, part B: a discussion and a negotiation (a partner from outside the app)", "Evidence set 1, part C: describing visuals and answering questions (material from outside the app)", "Mixed test and dictation: Weeks 23 to 26", "Speaking evidence set 1: rubric, record it and plan Week 27"]},
   212: {file: "days-206-212.js", topic: "Day 212: speaking and writing: a free conversation, a message to a partner, the language tandem",
-    titles: ["20 useful phrases", "Listening: a talk with a language tutor", "Speaking questions", "A free conversation: a recorded task", "Write: a message to a partner and an email to the university", "Check and record, and prepare Week 27"]}
+    titles: ["20 useful phrases", "Listening: a talk with a language tutor", "Speaking questions", "A free conversation: a recorded task", "Write: a message to a partner and an email to the university", "Check and record, and prepare Week 27"]},
+  213: {file: "days-213-219.js", topic: "Diagnostic: reading and listening, unseen and time-limited",
+    titles: ["Words from earlier weeks, by meaning", "Diagnostic, reading part 1: a detail text (material from outside the app)", "Diagnostic, reading part 2: a gap text and a stance text (material from outside the app)", "Diagnostic, listening part 1: everyday speech and a message (audio from outside the app)", "Diagnostic, listening part 2: a talk or a discussion (audio from outside the app)", "Record the scores and the kinds of mistake"]},
+  214: {file: "days-213-219.js", topic: "Diagnostic: writing with two unseen prompts",
+    titles: ["Words from earlier weeks, by meaning", "Diagnostic, prompt A: a formal message (from outside the app)", "Diagnostic, prompt B: an opinion text (from outside the app)", "Score the texts: a rubric and an outside reader", "Revise one text once", "Record the scores and the kinds of mistake"]},
+  215: {file: "days-213-219.js", topic: "Diagnostic: speaking with unprepared tasks, recorded",
+    titles: ["Words from earlier weeks, by meaning", "Diagnostic, task A: an unprepared talk (topic from outside the app)", "Diagnostic, task B: a discussion and a negotiation (a partner from outside the app)", "Diagnostic, task C: visuals and a process, with questions (material from outside the app)", "Score the recordings: a rubric and an outside rater", "Record the scores and the kinds of mistake"]},
+  216: {file: "days-213-219.js", topic: "Gap analysis: five kinds of mistake and three targets",
+    titles: ["20 words: sorting mistakes", "The rule: five kinds of mistake, five treatments", "Practice: which kind is it?", "Dialogue: which kind is this?", "Read: an error log (invented)", "Say it aloud and write: my three targets"]},
+  217: {file: "days-213-219.js", topic: "Targeted training 1: the weakest skill with three new tasks",
+    titles: ["20 phrases: training and feedback", "The rule: train in three steps, one thing at a time", "Task 1 of 3: slow and supported (new material)", "Task 2 of 3: faster and with less support (new material)", "Task 3 of 3: free and unprepared (new material)", "Check and record: did the target improve?"]},
+  218: {file: "days-213-219.js", topic: "Week 27 review: mixed retrieval, Weeks 24 to 27",
+    titles: ["Words from earlier weeks, by meaning", "Test A: Week 27 (10 points)", "Test B: Weeks 24 to 26 (10 points)", "Read and answer: a short text (invented)", "Dictation and error repair", "Speak, record and plan"]},
+  219: {file: "days-213-219.js", topic: "Day 219: targeted training 2: a spoken and a written task on target 1, an email to the study advice",
+    titles: ["20 useful phrases", "Listening: a talk with the study advice", "Speaking questions", "A spoken task on target 1: recorded (new material)", "Write: a written task on target 1 and an email to the study advice", "Check and record, and prepare Week 28"]}
 };
