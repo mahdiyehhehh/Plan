@@ -379,5 +379,19 @@ window.DAY_META = {
   218: {file: "days-213-219.js", topic: "Week 27 review: mixed retrieval, Weeks 24 to 27",
     titles: ["Words from earlier weeks, by meaning", "Test A: Week 27 (10 points)", "Test B: Weeks 24 to 26 (10 points)", "Read and answer: a short text (invented)", "Dictation and error repair", "Speak, record and plan"]},
   219: {file: "days-213-219.js", topic: "Day 219: targeted training 2: a spoken and a written task on target 1, an email to the study advice",
-    titles: ["20 useful phrases", "Listening: a talk with the study advice", "Speaking questions", "A spoken task on target 1: recorded (new material)", "Write: a written task on target 1 and an email to the study advice", "Check and record, and prepare Week 28"]}
+    titles: ["20 useful phrases", "Listening: a talk with the study advice", "Speaking questions", "A spoken task on target 1: recorded (new material)", "Write: a written task on target 1 and an email to the study advice", "Check and record, and prepare Week 28"]},
+  227: {file: "days-227-233.js", topic: "Targeted training 3: priority 1 on two unseen tasks",
+    titles: ["Words from earlier weeks, by meaning", "Recap: your target 1", "Task 1 of 2: target 1 on a new unseen task (material from outside the app)", "Task 2 of 2: target 1 on a second new unseen task, a different context (material from outside the app)", "Check: is the criterion met?", "Record and write"]},
+  228: {file: "days-227-233.js", topic: "Targeted training 3: priority 2 on two unseen tasks",
+    titles: ["Words from earlier weeks, by meaning", "Recap: your target 2", "Task 1 of 2: target 2 on a new unseen task (material from outside the app)", "Task 2 of 2: target 2 on a second new unseen task, a different context", "Check: is the criterion met?", "Record and write"]},
+  229: {file: "days-227-233.js", topic: "Targeted training 3: priority 3 on two unseen tasks, and five idioms",
+    titles: ["20 words: idioms and informal language", "The rule: how to learn and use an idiom", "Practice: fill the gap with the right idiom", "Recap and task 1 of 2: target 3", "Task 2 of 2 and check: is target 3 met?", "Record and write"]},
+  230: {file: "days-227-233.js", topic: "Evidence set 2, part 1: unseen reading and listening",
+    titles: ["Words from earlier weeks, by meaning", "Evidence set 2, reading (material from outside the app)", "Evidence set 2, listening (material from outside the app)", "A second reading task: a different genre (material from outside the app)", "A second listening task: everyday speech (material from outside the app)", "Record and compare with the diagnostic"]},
+  231: {file: "days-227-233.js", topic: "Evidence set 2, part 2: unseen writing",
+    titles: ["Words from earlier weeks, by meaning", "Evidence set 2, prompt A: a formal message (from outside the app)", "Evidence set 2, prompt B: an opinion text (from outside the app)", "Score the texts: a rubric and an outside reader", "Revise one text once", "Record and compare with the diagnostic"]},
+  232: {file: "days-227-233.js", topic: "Evidence set 2, part 3: unseen speaking",
+    titles: ["Words from earlier weeks, by meaning", "Evidence set 2, task A: an unprepared talk (topic from outside the app)", "Evidence set 2, task B: a discussion and a negotiation (a partner from outside the app)", "Evidence set 2, task C: visuals and a process, with questions (material from outside the app)", "Score the recordings: a rubric and an outside rater", "Record and compare with the diagnostic"]},
+  233: {file: "days-227-233.js", topic: "Day 233: analysis and plan: Evidence set 2 against the Week 27 diagnostic",
+    titles: ["20 useful phrases", "Listening: a check-in with a learning coach", "Speaking questions", "Compare across all four skills: a recorded task", "Write: a comparison note and an email to the study advice", "Check and plan Week 30"]}
 };
