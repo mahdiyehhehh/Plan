@@ -295,5 +295,15 @@ window.DAY_META = {
   176: {file: "days-171-177.js", topic: "Week 21 review: mixed Weeks 18 to 21",
     titles: ["Words from earlier weeks, by meaning", "Test A: Week 21 (12 points, 40 percent)", "Tests B and C: Week 20 and Weeks 18 to 19 (18 points)", "Listen and respond: a question about a contract", "Dictation and error repair", "Speak, record and plan"]},
   177: {file: "days-171-177.js", topic: "Day 177: speaking and writing: working life, a contract question and a student job",
-    titles: ["20 useful phrases", "Listening: a conversation about a student job", "Speaking questions", "Write a discussion text", "Write a formal question about a contract", "Check and record"]}
+    titles: ["20 useful phrases", "Listening: a conversation about a student job", "Speaking questions", "Write a discussion text", "Write a formal question about a contract", "Check and record"]},
+  178: {file: "days-178-180.js", topic: "Pro and contra: position, argument, example, conclusion",
+    titles: ["20 words: arguing", "The rule: the structure of a balanced talk", "Practice: parts and phrases", "Dialogue: how do you build an argument?", "Read: Vier-Tage-Woche: zwei Seiten einer Debatte", "Say it aloud and write: a pro and contra text"]},
+  179: {file: "days-178-180.js", topic: "Writing a forum post: opinion, reaction and tone",
+    titles: ["20 words: opinions and reactions", "The rule: the parts of a post and the contrast connectors", "Practice: connectors and reactions", "Dialogue: how to disagree without a fight", "Read: Forum: Laptops und Handys in der Vorlesung", "Say it aloud and write: your forum post"]},
+  180: {file: "days-178-180.js", topic: "The formal message at B2: inquiry, request and complaint",
+    titles: ["20 phrases: the formal message", "The rule: three types, one structure", "Practice: from informal to formal", "Dialogue: from a shout to a message", "Read: a complaint and a reply", "Say it aloud and write: a formal message"]},
+  181: {file: "days-181-182.js", topic: "Counter-arguments, concession and being interrupted",
+    titles: ["20 phrases: objecting and holding the floor", "The rule: answer an objection in three steps", "Practice: concede, limit, reason", "Dialogue: a seminar discussion with an interruption", "Read: Wie man in einer Diskussion widerspricht", "Say it aloud and write: an answer to an objection"]},
+  182: {file: "days-181-182.js", topic: "Describing a graph or statistic: speech and writing",
+    titles: ["20 words: numbers and trends", "The rule: describe, compare, interpret carefully", "Practice: read the numbers", "Dialogue: what stands out?", "Read: Nebenjob im Studium: ein Blick auf die Zahlen", "Say it aloud and write: describe a table"]}
 };
