@@ -387,9 +387,10 @@
     const f = F();
     return `<div class="fn-badges">${BADGES.map(b => `<div class="fn-badge ${f.badges[b[0]] ? "on" : ""}" title="${E(b[2])}${f.badges[b[0]] ? " · " + f.badges[b[0]] : ""}"><span>${b[1]}</span><small>${E(b[2])}</small></div>`).join("")}</div>`;
   }
+  /* Day shown = the day you have open (curDay). "N done" = lesson days fully ticked. Saved data is not changed. */
   function stripHtml(){
     const tl = timeline(), t = totals(), cd = completedDays().n;
-    return `<span title="Active days in a row">🔥 <b>${tl.run}</b></span><span title="Streak freezes you have earned">❄️ <b>${tl.freezes}</b></span><span title="Level">⭐ Lv <b>${t.level}</b></span><span>${t.xp.toLocaleString("en")} XP</span><span class="fn-grow"></span><span>Day <b>${Math.min(TOTAL, cd + 1)}</b> / ${TOTAL}</span>`;
+    return `<span title="Active days in a row">🔥 <b>${tl.run}</b></span><span title="Streak freezes you have earned">❄️ <b>${tl.freezes}</b></span><span title="Level">⭐ Lv <b>${t.level}</b></span><span>${t.xp.toLocaleString("en")} XP</span><span class="fn-grow"></span><span title="The day you have open, and how many lesson days are fully ticked as done">Day <b>${Math.min(TOTAL, curDay())}</b> / ${TOTAL} · ${cd} done</span>`;
   }
   function stepRow(n, title, detail, done, label, action){
     return `<div class="fn-step ${done ? "done" : ""}"><span class="fn-chk">${done ? "✓" : n}</span><div class="fn-grow"><b>${title}</b><small>${detail}</small></div>${done ? "" : `<button class="fn-btn" data-fn="${action}">${label}</button>`}</div>`;
@@ -405,7 +406,7 @@
       const hdr = tot.xp - tot.cur, span = tot.next - tot.cur;
       sec.innerHTML = `
       <div class="fn-card fn-day">
-        <div class="fn-day-top"><div><div class="fn-eyebrow">${E(lv)} · month ${Math.min(8, Math.ceil(Math.min(TOTAL, cd.n + 1) / 30))}</div><div class="fn-day-n">Day ${Math.min(TOTAL, cd.n + 1)} <span>/ ${TOTAL}</span></div></div>
+        <div class="fn-day-top"><div><div class="fn-eyebrow">${E(lv)} · month ${Math.min(8, Math.ceil(Math.min(TOTAL, curDay()) / 30))}</div><div class="fn-day-n">Day ${Math.min(TOTAL, curDay())} <span>/ ${TOTAL}</span></div></div>
           <div class="fn-day-r"><b>${left}</b> lesson days to go<br><small>${pct}% of the plan done</small></div></div>
         <div class="fn-bar thick"><i style="width:${pct}%"></i></div>
         <div class="fn-xp"><span>⭐ Level ${tot.level}</span><div class="fn-bar"><i style="width:${Math.min(100, hdr / span * 100).toFixed(1)}%"></i></div><span>${tot.xp.toLocaleString("en")} / ${tot.next.toLocaleString("en")} XP</span></div>
@@ -547,7 +548,7 @@
       const title = card.querySelector(".nudge-title"), desc = card.querySelector(".nudge-desc"), pct = card.querySelector(".nudge-pct"), fill = card.querySelector(".nudge-fill");
       if(title) title.textContent = pick(["Welcome back! Your 10-minute quest is ready.", "A little German today? Ten minutes is plenty.", "Ready when you are — today's quest takes about 10 minutes."]);
       if(desc) desc.textContent = (run > 0 ? `You're on a ${run}-day run — nice.` : "Every short session counts, and a fresh start is always fine.") + (tl.freezes > 0 ? ` You have ❄️ ${tl.freezes} streak freeze${tl.freezes > 1 ? "s" : ""} saved for a rough day.` : "");
-      if(pct) pct.textContent = `Day ${Math.min(TOTAL, cd + 1)} of ${TOTAL}`;
+      if(pct) pct.textContent = `Day ${Math.min(TOTAL, curDay())} of ${TOTAL}`;
       if(fill) fill.style.width = Math.round(cd / TOTAL * 100) + "%";
       const old = card.querySelector(".nudge-btn");
       if(old){
@@ -624,7 +625,7 @@
     try{
       const q = quest(), st = steps();
       if(!q.done && st.all) finishQuest();
-      const sig = JSON.stringify([st.cards.done, st.cards.need, st.listen, st.say, !!q.done, today()]);
+      const sig = JSON.stringify([st.cards.done, st.cards.need, st.listen, st.say, !!q.done, today(), curDay()]);
       if(sig !== lastSig){ lastSig = sig; if(todayVisible()) renderToday(); updateStrip(); }
       updateBar();
     }catch(e){ console.warn("ext-fun: tick", e); }
