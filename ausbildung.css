@@ -33,3 +33,10 @@
 .au-add .au-btn{margin-top:6px;}
 /* Step 5: video link uses the red accent, not the browser's default blue */
 .au-note a{color:var(--red);font-weight:700;}
+/* Step 6: everything below the day card folds under one closed-by-default toggle */
+.au-fold{margin-top:20px;padding-top:4px;}
+.au-fold summary{list-style:none;cursor:pointer;font-size:13px;font-weight:700;color:var(--red);padding:10px 0;}
+.au-fold summary::-webkit-details-marker{display:none;}
+.au-fold summary::before{content:"\25B8  ";}
+.au-fold[open] summary::before{content:"\25BE  ";}
+.au-fold[open] summary{border-bottom:1px solid var(--line);margin-bottom:4px;}
