@@ -315,9 +315,13 @@
     var m = (window.DAY_META || {})[d];
     if(!m || !m.file){ fail("Day " + d + " is not written yet."); return; }
     loadScript(m.file + "?t=" + Date.now(), function(){
-      var D = (window.DAYS || {})[d];
-      if(!D){ fail("Day " + d + " could not be loaded."); return; }
-      build(D);
+      /* days-fixes.js is optional: it replaces whole days with corrected versions (window.DAYS[n]). */
+      function show(){
+        var D = (window.DAYS || {})[d];
+        if(!D){ fail("Day " + d + " could not be loaded."); return; }
+        build(D);
+      }
+      loadScript("days-fixes.js?t=" + Date.now(), show, show);
     }, function(){ fail("The lesson file for Day " + d + " could not be loaded."); });
   }, function(){ fail("The day list could not be loaded."); });
 })();
