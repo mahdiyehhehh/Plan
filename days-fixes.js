@@ -2,7 +2,8 @@
    day.html loads this file AFTER the day's own file, so a day defined here replaces the older one.
    The file is optional. Source of every change: CURRICULUM_AUDIT_DAYS_37_240.md (section 4 and section 5).
    Block titles and the day topic stay the same as in days-meta.js, so the Today screen needs no change.
-   Day 37 is replaced as a whole. Days 38 to 44 are PATCHED: the older day from days-38-45.js stays, and blocks are added to it. */
+   Day 37 is replaced as a whole. Days 38 to 44 are PATCHED: the older day from days-38-45.js stays, and blocks are added to it.
+   The neighbouring fixes of audit section 4 (Day 36 Test C, Day 38 model answer, Day 43 Test C) are at the end of the file. */
 (function(){
 var D = (window.DAYS = window.DAYS || {});
 
@@ -187,6 +188,38 @@ patch(44, function(x){
     {t: "list", title: "Also record 1 minute: Describe-it", items: ["Kühlschrank, Vermieter and one object in your room, with no keywords (rung 4)."]},
     {t: "list", title: "Score your Describe-it: 0, 1 or 2 points for each line, 10 in total", items: RUBRIC_D},
     {t: "key", h: "<b>Core pass: 6 of 10. Stretch pass: 8 of 10.</b> If you scored below 6, do the three objects again tomorrow before Day 45 and say each aloud 3 times."}
+  ]);
+});
+
+/* ================= NEIGHBOURING FIXES (audit section 4): Day 36, Day 38 model, Day 43 ================= */
+function patch2(n, fn){
+  try{
+    var x = D[n];
+    if(x && !x.fx2){ fn(x); x.fx2 = 1; }
+  }catch(e){ if(window.console) console.warn("days-fixes: day " + n + " (neighbour fix)", e); }
+}
+
+/* Day 36: Test C tested Perfekt vs Präteritum before the Perfekt is taught (Days 38 to 40). It is replaced by 5 als/wenn and time items. Still 38 points. */
+patch2(36, function(x){
+  x.blocks[2].parts.forEach(function(p, i, arr){
+    if(p.t === "q" && /^Test C/.test(p.title || "")){
+      arr[i] = {t: "q", title: "Test C: als, wenn and time words (5 points)", items: ["1. ___ ich gestern ins Büro kam, war der Chef schon da.","2. Immer ___ er Zeit hatte, besuchte er seine Oma.","3. Die Besprechung beginnt ___ halb zehn.","4. Das Büro ist ___ 8 ___ 16 Uhr geöffnet.","5. Ich rufe Sie ___ drei Uhr zurück."], ans: "1. Als · 2. wenn · 3. um · 4. von ... bis · 5. gegen"};
+    }
+  });
+});
+
+/* Day 38: the homework says regular verbs only, so the model answer must not contain a irregular participle. */
+patch2(38, function(x){
+  x.blocks[5].parts.forEach(function(p){
+    if(p.t === "write" && p.model){ p.model = p.model.replace("Tee getrunken", "Tee gekocht"); }
+  });
+});
+
+/* Day 43: Test C moves here, because the Perfekt has been taught on Days 38 to 40. It is counted on its own, apart from the week check. */
+patch2(43, function(x){
+  add(x, 3, [
+    {t: "q", title: "Test C (moved here from Day 36): what is natural when you speak to a friend? (5 points, counted on its own)", items: ["1. Ich (arbeitete / habe gearbeitet) gestern.","2. Ich (war / bin gewesen) gestern müde.","3. Wir (hatten / haben gehabt) viel Zeit.","4. Sie (kaufte / hat gekauft) ein Brot.","5. Ich (musste / habe gemusst) lange warten."], ans: "1. habe gearbeitet · 2. war · 3. hatten · 4. hat gekauft · 5. musste"},
+    {t: "key", h: "<b>Why it is here:</b> on Day 36 the Perfekt was not taught yet. Now you know it from Days 38 to 40. Rule of thumb for speaking: sein, haben and modals stay in the Präteritum (war, hatte, musste). Most other verbs use the Perfekt (habe gearbeitet, hat gekauft)."}
   ]);
 });
 })();
