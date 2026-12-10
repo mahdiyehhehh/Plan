@@ -3,7 +3,8 @@
    The file is optional. Source of every change: CURRICULUM_AUDIT_DAYS_37_240.md (section 4 and section 5).
    Block titles and the day topic stay the same as in days-meta.js, so the Today screen needs no change.
    Day 37 is replaced as a whole. Days 38 to 45 are PATCHED: the older day from days-38-45.js stays, and blocks are added to it.
-   The neighbouring fixes of audit section 4 (Day 36 Test C, Day 38 model answer, Day 43 Test C) are at the end of the file. */
+   The neighbouring fixes of audit section 4 (Day 36 Test C, Day 38 model answer, Day 43 Test C) are at the end of the file.
+   Later weeks live in days-fixes-w3.js, days-fixes-w4.js, ... : see the loader at the very end of this file. */
 (function(){
 var D = (window.DAYS = window.DAYS || {});
 
@@ -191,7 +192,7 @@ patch(44, function(x){
   ]);
 });
 
-/* ================= WEEK 3 (Days 45 to 51): patches on top of days-38-45.js and the later day files ================= */
+/* ================= WEEK 3 (Days 45 to 51): Day 45 is here, Days 46 to 51 are in days-fixes-w3.js ================= */
 
 /* ---- Day 45: weil and dass ---- */
 patch(45, function(x){
@@ -243,4 +244,24 @@ patch2(43, function(x){
     {t: "key", h: "<b>Why it is here:</b> on Day 36 the Perfekt was not taught yet. Now you know it from Days 38 to 40. Rule of thumb for speaking: sein, haben and modals stay in the Präteritum (war, hatte, musste). Most other verbs use the Perfekt (habe gearbeitet, hat gekauft)."}
   ]);
 });
+})();
+
+/* ================= LOADER FOR LATER WEEKS ================= */
+/* days-fixes-w3.js, days-fixes-w4.js, ... are loaded one after the other, right here, before day.html shows the page.
+   Each file is optional: loading stops at the first one that does not exist. Each file patches its own days. */
+(function(){
+  for(var w = 3; w <= 40; w++){
+    try{
+      var r = new XMLHttpRequest();
+      r.open("GET", "days-fixes-w" + w + ".js?t=" + Date.now(), false);
+      r.send();
+      if(r.status !== 200 || !r.responseText){ break; }
+      var s = document.createElement("script");
+      s.text = r.responseText;
+      document.head.appendChild(s);
+    }catch(e){
+      if(window.console) console.warn("days-fixes loader: week " + w, e);
+      break;
+    }
+  }
 })();
