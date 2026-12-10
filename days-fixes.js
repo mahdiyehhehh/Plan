@@ -2,7 +2,7 @@
    day.html loads this file AFTER the day's own file, so a day defined here replaces the older one.
    The file is optional. Source of every change: CURRICULUM_AUDIT_DAYS_37_240.md (section 4 and section 5).
    Block titles and the day topic stay the same as in days-meta.js, so the Today screen needs no change.
-   Day 37 is replaced as a whole. Days 38 to 44 are PATCHED: the older day from days-38-45.js stays, and blocks are added to it.
+   Day 37 is replaced as a whole. Days 38 to 45 are PATCHED: the older day from days-38-45.js stays, and blocks are added to it.
    The neighbouring fixes of audit section 4 (Day 36 Test C, Day 38 model answer, Day 43 Test C) are at the end of the file. */
 (function(){
 var D = (window.DAYS = window.DAYS || {});
@@ -191,6 +191,27 @@ patch(44, function(x){
   ]);
 });
 
+/* ================= WEEK 3 (Days 45 to 51): patches on top of days-38-45.js and the later day files ================= */
+
+/* ---- Day 45: weil and dass ---- */
+patch(45, function(x){
+  add(x, 1, [
+    {t: "h", h: "New today: say what you think (kit F1)"},
+    {t: "p", h: "Learn each line as a whole sentence. <i>Ich finde, dass ...</i> and <i>weil</i> you learn in Block 2 today. <i>Meiner Meinung nach</i> and <i>Ein Grund dafür ist</i> are chunks for now: after <i>Meiner Meinung nach</i> the verb stays in position 2 (<i>Meiner Meinung nach ist das wichtig.</i>). The grammar behind both comes later."},
+    {t: "words", rows: [["Ich finde, dass das wichtig ist.","I think that this is important."],["Meiner Meinung nach ist das richtig.","In my opinion that is right."],["Ich denke das, weil ...","I think that because ..."],["Zum Beispiel ...","For example ..."],["Ein Grund dafür ist die Zeit.","One reason for it is time."],["Man braucht es, weil ...","You need it because ..."]]}
+  ]);
+  add(x, 4, [
+    {t: "h", h: "Core: three reasons without preparing (5 min)"},
+    {t: "key", h: "<b>Pre-flight:</b> weil and dass (today, Block 2), the verb at the end (you saw it with als and weil on Days 35 and 37), and the words you need: Deutsch, Ausbildung, früh, Kurs (Days 31 to 41). Nothing else is needed."},
+    {t: "q", items: ["Rung 2, frames: Ich lerne Deutsch, weil ... · Ich stehe früh auf, weil ... · Ich möchte eine Ausbildung machen, weil ...","Rung 3, five keywords for each answer: 1. Deutsch: arbeiten, Deutschland, Ausbildung, möchte. 2. früh: Kurs, acht Uhr, anfangen. 3. Ausbildung: Zahlen, Buchhaltung, gern.","<b>Core:</b> answer the three Warum questions aloud with weil, one sentence each, with the keywords. Do not write first."], ans: "Possible answers: Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte. · Ich stehe früh auf, weil der Kurs um acht Uhr anfängt. · Ich möchte eine Ausbildung machen, weil ich gern mit Zahlen arbeite."},
+    {t: "h", h: "Stretch: say why a thing is useful (10 min, Describe-it kit from Day 37)"},
+    {t: "key", h: "<b>Pre-flight:</b> Man braucht es / Man bewahrt ... darin auf (Day 37), weil with the verb at the end (today). One chunk: <i>sonst</i> means otherwise. Learn <i>Man braucht ihn, weil Essen sonst schlecht wird.</i> as a whole sentence."},
+    {t: "ex", items: [["Ein Kühlschrank ist wichtig, weil man darin Essen aufbewahrt. Man braucht ihn auch, weil Essen sonst schlecht wird.","Rung 1, the model: read it, hear it, say it."]]},
+    {t: "q", items: ["Rung 2, frame: Ein ___ ist wichtig, weil man ___. Man braucht es auch, weil ___.","Rung 3, say the same for these objects, with the keywords: Mietvertrag (Wohnung, Miete, Vermieter) and Wecker (aufstehen, pünktlich, Kurs).","<b>Core:</b> the three Warum questions above. <b>Stretch:</b> the Kühlschrank with two reasons, then one more object at rung 3. If a word is missing, say: Ich weiß das Wort nicht, aber ..."], ans: "Possible answers: Ein Mietvertrag ist wichtig, weil die Wohnung dem Vermieter gehört und man jeden Monat Miete zahlt. · Ein Wecker ist wichtig, weil man pünktlich zum Kurs kommen muss."}
+  ]);
+  bank(x, "zu Hause bleiben, krank, recht haben, regnen, sich freuen, kommen, arbeiten müssen.");
+});
+
 /* ================= NEIGHBOURING FIXES (audit section 4): Day 36, Day 38 model, Day 43 ================= */
 function patch2(n, fn){
   try{
@@ -208,7 +229,7 @@ patch2(36, function(x){
   });
 });
 
-/* Day 38: the homework says regular verbs only, so the model answer must not contain a irregular participle. */
+/* Day 38: the homework says regular verbs only, so the model answer must not contain an irregular participle. */
 patch2(38, function(x){
   x.blocks[5].parts.forEach(function(p){
     if(p.t === "write" && p.model){ p.model = p.model.replace("Tee getrunken", "Tee gekocht"); }
